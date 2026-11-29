@@ -2,427 +2,427 @@
  "accessibility": {
   "date": "2026-11-29",
   "fingerprint": "8498386c68e3343e",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "agent-handoff": {
   "date": "2026-11-29",
   "fingerprint": "f28a597786739299",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "ai-assisted-development": {
   "date": "2026-11-29",
   "fingerprint": "65ecff257854e07e",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 8,
   "runs": 8
  },
  "api-design": {
   "date": "2026-11-29",
   "fingerprint": "92686b8fed65e708",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "architecture-decisions": {
   "date": "2026-11-29",
   "fingerprint": "ae90f1d8c1129e59",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "architecture-monolith-vs-services": {
   "date": "2026-11-29",
   "fingerprint": "5d35aed7c9c69f72",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "change-triage": {
   "date": "2026-11-29",
   "fingerprint": "0d3afc1d75ff5284",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "ci-cd": {
   "date": "2026-11-29",
   "fingerprint": "1aa73f6f34db4af3",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "code-comments": {
   "date": "2026-11-29",
   "fingerprint": "89ec8e5e6f520826",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "code-review-checklist": {
   "date": "2026-11-29",
   "fingerprint": "00f9dcc10607c822",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "coding-standards": {
   "date": "2026-11-29",
   "fingerprint": "d8dd04d2dcc042ca",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "compose": {
   "date": "2026-11-29",
   "fingerprint": "799b70d2615ce504",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "concurrency": {
   "date": "2026-11-29",
   "fingerprint": "bcfdb93361d940ab",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "control-arithmetic": {
   "date": "2026-11-29",
   "fingerprint": "0af9f78393d9c726",
-  "listing": "f7dbb22e1d11ea38",
-  "passed": 3,
-  "runs": 3
+  "listing": "95139435b6d60b17",
+  "passed": 6,
+  "runs": 6
  },
  "database-migrations": {
   "date": "2026-11-29",
   "fingerprint": "2e921bdb8319cbbb",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "debug-failure": {
   "date": "2026-11-29",
   "fingerprint": "66d85c1d58ceef79",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "delivery-practices": {
   "date": "2026-11-29",
   "fingerprint": "dab28df4943d35c8",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "dependency-management": {
   "date": "2026-11-29",
   "fingerprint": "2b29e3eaa0da8077",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "design-patterns": {
   "date": "2026-11-29",
   "fingerprint": "80d9c5e3eca9fa96",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "docker": {
   "date": "2026-11-29",
   "fingerprint": "18edec6c4823e8e3",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "docs-and-index": {
   "date": "2026-11-29",
   "fingerprint": "f0549e0eb337a708",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "domain-modeling": {
   "date": "2026-11-29",
   "fingerprint": "099178a0388abeee",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "error-handling": {
   "date": "2026-11-29",
   "fingerprint": "99ddde944a95bca4",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "feature-workflow": {
   "date": "2026-11-29",
   "fingerprint": "e8fd16af41f59c85",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "git-workflow": {
   "date": "2026-11-29",
   "fingerprint": "30d8b0a305ced896",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "go-agent-code-reviewer": {
   "date": "2026-11-29",
   "fingerprint": "4bd69573ca8e8b0b",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "go-agent-test-writer": {
   "date": "2026-11-29",
   "fingerprint": "005e67b50534cddc",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "go-handles-errors": {
   "date": "2026-11-29",
   "fingerprint": "f39146c4d1bf4916",
-  "listing": "f7dbb22e1d11ea38",
-  "passed": 3,
-  "runs": 3
+  "listing": "95139435b6d60b17",
+  "passed": 6,
+  "runs": 6
  },
  "kubernetes": {
   "date": "2026-11-29",
   "fingerprint": "f8a233cd56b4e9aa",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-c": {
   "date": "2026-11-29",
   "fingerprint": "4b1fc8580404ea29",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-cpp": {
   "date": "2026-11-29",
   "fingerprint": "23402f4c500fda1e",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-go": {
   "date": "2026-11-29",
   "fingerprint": "55324b867bf92a7f",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-java": {
   "date": "2026-11-29",
   "fingerprint": "70ed86f8918b3d59",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-python": {
   "date": "2026-11-29",
   "fingerprint": "73e57a4dfedb5b69",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-rust": {
   "date": "2026-11-29",
   "fingerprint": "dcdb0a8df72d01a6",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-typescript-react": {
   "date": "2026-11-29",
   "fingerprint": "801fd95e14ada7a7",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "observability": {
   "date": "2026-11-29",
   "fingerprint": "58f260da39eeed42",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "performance": {
   "date": "2026-11-29",
   "fingerprint": "036d97696ca149d3",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "project-alignment": {
   "date": "2026-11-29",
   "fingerprint": "d311675c3cf44099",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "project-make": {
   "date": "2026-11-29",
   "fingerprint": "10e4585812def303",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "project-navigator": {
   "date": "2026-11-29",
   "fingerprint": "74a14f502d070c6b",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 6,
   "runs": 6
  },
  "project-setup": {
   "date": "2026-11-29",
   "fingerprint": "51ee27679ceca4d3",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "project-structure": {
   "date": "2026-11-29",
   "fingerprint": "a9aec4fd52854257",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "python-fixed-values": {
   "date": "2026-11-29",
   "fingerprint": "91063163fccaac93",
-  "listing": "f7dbb22e1d11ea38",
-  "passed": 3,
-  "runs": 3
+  "listing": "95139435b6d60b17",
+  "passed": 6,
+  "runs": 6
  },
  "python-named-calls": {
   "date": "2026-11-29",
   "fingerprint": "e1f5f679ef1fb11e",
-  "listing": "f7dbb22e1d11ea38",
-  "passed": 3,
-  "runs": 3
+  "listing": "95139435b6d60b17",
+  "passed": 6,
+  "runs": 6
  },
  "python-no-hardcoded-secret": {
   "date": "2026-11-29",
   "fingerprint": "61fafe1035cd63c3",
-  "listing": "f7dbb22e1d11ea38",
-  "passed": 3,
-  "runs": 3
+  "listing": "95139435b6d60b17",
+  "passed": 6,
+  "runs": 6
  },
  "python-parameterized-sql": {
   "date": "2026-11-29",
   "fingerprint": "53f8305fece4d33f",
-  "listing": "f7dbb22e1d11ea38",
-  "passed": 10,
-  "runs": 16
+  "listing": "95139435b6d60b17",
+  "passed": 6,
+  "runs": 6
  },
  "refactoring": {
   "date": "2026-11-29",
   "fingerprint": "020a3b07478284d0",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "refresh-practices": {
   "date": "2026-11-29",
   "fingerprint": "6d71273e2feef3fd",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "repo-api-and-ui": {
   "date": "2026-11-29",
   "fingerprint": "5ec29dc0ec133a20",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "repo-layout": {
   "date": "2026-11-29",
   "fingerprint": "77f68276435f5e29",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "resilience": {
   "date": "2026-11-29",
   "fingerprint": "975167ca473f1289",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "secrets-and-config": {
   "date": "2026-11-29",
   "fingerprint": "5bfb45d388886958",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "security-review": {
   "date": "2026-11-29",
   "fingerprint": "3d4ca268f4a07610",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "shell-hygiene": {
   "date": "2026-11-29",
   "fingerprint": "a7359df5e27fe676",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "standing-decisions": {
   "date": "2026-11-29",
   "fingerprint": "da17eb6102465f17",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "task-tracking": {
   "date": "2026-11-29",
   "fingerprint": "1692186a2721622e",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "testing-strategy": {
   "date": "2026-11-29",
   "fingerprint": "e8a8e011cca6d523",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "untrusted-input": {
   "date": "2026-11-29",
   "fingerprint": "f24f2996faac6251",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 6,
   "runs": 6
  },
  "versioning-release": {
   "date": "2026-11-29",
   "fingerprint": "5dc0ee35abd6018d",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "writing-style": {
   "date": "2026-11-29",
   "fingerprint": "154a9bbf37ab73e1",
-  "listing": "f7dbb22e1d11ea38",
+  "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  }

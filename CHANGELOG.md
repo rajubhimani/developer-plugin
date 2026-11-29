@@ -30,8 +30,8 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
   `untrusted-input`, `design-patterns`, `performance`, `dependency-management`, `project-navigator` and
   `ai-assisted-development`. All 61
   cases pass for these files.
-- Known weak spot: for a very small code request (a query lookup by email) the Python guide loaded in 10 of 16
-  runs. The code was still safe in every run. `evals/record.json` records it as failing, so the release gate holds.
+- A start-up hook adds one line (about 35 tokens) asking for the language guide before any code. For a very small
+  request, a query lookup by email, the guide had loaded in only 10 of 16 runs on its description alone.
 - `make release` can now ship a removal that its level allows; before, its own check stopped it.
 
 ## [0.4.0] - 2026-11-28

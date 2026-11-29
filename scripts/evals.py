@@ -105,8 +105,9 @@ def fingerprint(case: Path, root: Path = ROOT) -> str:
 
 
 def listing(root: Path = ROOT) -> str:
-    """Hash the names and descriptions every session sees; a change can move which skill is picked."""
-    lines = []
+    """Hash what every session sees (names, descriptions, start-up hook); a change can move which skill is picked."""
+    lines = [f"{name} {path.read_text(encoding='utf-8')}" for name in ("hooks/hooks.json", "scripts/session_note.py")
+             if (path := root / name).is_file()]
     for path in sorted([*(root / "skills").glob("*/SKILL.md"), *(root / "claude-agents").glob("*.md")]):
         head = header(path)
         description = re.search(r"(?m)^description: (.*)$", head)

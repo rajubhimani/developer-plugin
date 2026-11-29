@@ -1093,6 +1093,20 @@ class EvalCoverageTests(unittest.TestCase):
                         self.assertIn(name, SKILL_FOLDERS)
 
 
+class SessionNoteTests(unittest.TestCase):
+    """A short start-up line tells the session to read the language guide before writing code."""
+
+    def test_the_hook_runs_it_and_it_stays_small(self) -> None:
+        hooks = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+        commands = [h["command"] for group in hooks["hooks"]["SessionStart"] for h in group["hooks"]]
+        self.assertTrue(any("session_note.py" in c for c in commands))
+        done = run([sys.executable, str(SCRIPTS / "session_note.py")])
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("developer-plugin:languages", done.stdout)
+        self.assertEqual(len(done.stdout.splitlines()), 1)
+        self.assertLess(len(done.stdout), 200, "every session pays for this line")
+
+
 class EvalRunnerTests(unittest.TestCase):
     """Only what changed is re-run, failures are never recorded as passes, and a release is gated."""
 
@@ -1148,6 +1162,11 @@ class EvalRunnerTests(unittest.TestCase):
         self.assertEqual(need, {"alpha": ("changed", 3), "beta": ("listing", 1)})
         self.assertEqual(self.run_all(), 0)
         self.assertEqual(self.states(), {"alpha": "ok", "beta": "ok"})
+
+    def test_a_changed_start_up_hook_asks_every_case_for_a_run(self) -> None:
+        self.run_all()
+        self.write("hooks/hooks.json", "{}")
+        self.assertEqual(self.states(), {"alpha": "listing", "beta": "listing"})
 
     def test_two_of_three_passes_except_for_a_critical_case(self) -> None:
         self.assertEqual(self.run_all({"alpha": 2, "beta": 2}), 1)
