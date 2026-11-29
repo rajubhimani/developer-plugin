@@ -18,7 +18,7 @@ Examples are in `references/`: `app.yaml` (a full annotated set), `config-flow.m
 
 1. **Same variable names as local.** The settings the app reads from `.env` and
    Compose are the keys of the ConfigMap and Secret. One list, three places (see
-   `secrets-and-config`, `lang-python`).
+   `secrets-and-config`, `languages`).
 2. **ConfigMap for plain values, Secret for credentials.** Never put a credential
    in a ConfigMap, an image or a committed manifest.
 3. **Pull in a ConfigMap with `envFrom`,** and secrets key by key with

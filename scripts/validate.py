@@ -146,6 +146,14 @@ def main() -> int:
         problems.append(f"skill list: names and descriptions take {listing} characters (limit {MAX_LISTING_CHARS}); "
                         "shorten descriptions")
 
+    for guide in sorted((ROOT / "skills").glob("*/references/*/guide.md")):
+        where = guide.relative_to(ROOT).as_posix()
+        match = re.match(r'^---\nverified: "(\d{4}-\d{2}-\d{2})"\n---\n', guide.read_text(encoding="utf-8"))
+        if not match:
+            problems.append(f"{where}: 'verified' date missing or not YYYY-MM-DD")
+        elif (dt.date.today() - dt.date.fromisoformat(match[1])).days > MAX_AGE_DAYS:
+            problems.append(f"{where}: last verified {match[1]}; re-check against current docs")
+
     for agent in sorted((ROOT / "claude-agents").glob("*.md")):
         fields = frontmatter(agent)
         if fields.get("name") != agent.stem:
@@ -192,12 +200,12 @@ def main() -> int:
                 continue
             if version_re.search(line):
                 problems.append(f"{doc.relative_to(ROOT)}:{number}: hard-coded version or standard; say 'current' and look it up")
-    for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):
+    for skill in sorted([*(ROOT / "skills").glob("*/SKILL.md"), *(ROOT / "skills").glob("*/references/*/guide.md")]):
         full = skill.read_text(encoding="utf-8")
         body = "\n".join(line for line in full.splitlines() if not line.lstrip().startswith("verified:"))
         for number, line in enumerate(body.splitlines(), 1):
             if version_re.search(line):
-                problems.append(f"{skill.parent.name}:{number}: hard-coded version number; look it up instead")
+                problems.append(f"{skill.relative_to(ROOT / 'skills').as_posix()}:{number}: hard-coded version number; look it up instead")
 
     for p in problems:
         print("FAIL", p)

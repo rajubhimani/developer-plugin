@@ -1,6 +1,6 @@
 ---
 name: dependency-management
-description: "Pin, update and audit dependencies: lockfiles, scanning, licences. Use when adding or upgrading a package or answering a security advisory."
+description: "Use before adding, upgrading or removing any package or library, and on a security advisory. Maintenance, licence, lockfile, pinning and scanning rules."
 metadata:
   verified: "2026-11-19"
 ---
@@ -93,7 +93,7 @@ Check it when adding, not at release.
 ## Current tools
 
 Look up the current scanner, update bot, lockfile commands and provenance
-framework for your language and host; they change often. See the `lang-*` skill.
+framework for your language and host; they change often. See the guide in `languages`.
 
 ## Related
 

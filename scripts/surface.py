@@ -20,6 +20,7 @@ Standard library only. With no release tag there is nothing to compare, and it s
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -158,6 +159,9 @@ def problems(root: Path = ROOT) -> list[str]:
     needed = str(result["floor"])
     if allowed is not None and LEVELS.index(allowed) >= LEVELS.index(needed):
         return []  # the release commit already carries the version that permits it
+    planned = os.environ.get("RELEASE_LEVEL", "")  # set by `make release`, which checks before it bumps
+    if planned == "auto" or (planned in LEVELS and LEVELS.index(planned) >= LEVELS.index(needed)):
+        return []
     gone = ", ".join(f"{k} {n}" for k, n in result["removed"])  # type: ignore[union-attr]
     return [f"{gone} removed since {result['tag']}. Keep it and list it in {DEPRECATIONS} for one release "
             f"(with its successor), or release a {needed} version"]

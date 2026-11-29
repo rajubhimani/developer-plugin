@@ -4,6 +4,36 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-28
+
+- The seven language skills are now one `languages` skill: a short map to a guide and an idioms file per
+  language, read only when needed. **Removed:** `lang-python`, `lang-rust`, `lang-go`,
+  `lang-typescript-react`, `lang-java`, `lang-c` and `lang-cpp`. Use `languages`; the old content is in
+  `skills/languages/references/<language>/`. The Python templates moved to `references/python/`.
+- The `builder`, `code-reviewer` and `test-writer` agents must now read the language guide as their first
+  step; in a first trial, with the guide listed as optional, the reviewer and builder skipped it.
+  `agent-handoff` and `handoff` name the guide file to pass on.
+- Measured: the right guide was read in 21 of 21 eval runs (the old layout also loaded the right skill 21 of
+  21). With a short map (about 210 tokens) cost per task was $0.135 against $0.132 before, about 2% more,
+  though Python and Go rose more; always-loaded text fell by about 190 tokens.
+- Writing code now loads the language guide. On small "write a function" requests it was loaded in none of 10
+  runs (and in 1 of 9 on the old layout), so the guide's rules did not apply. The `languages` description and
+  a line in `coding-standards` now ask for it; it loaded in 10 of 10 and the code followed the checked rules
+  every time, at about $0.14 per task against $0.08 without the guide. Two `python-rules` eval cases guard this.
+- The Python guide's container section moved into `containers.md`.
+- Layered testing (`evals/README.md`). `make check` fails a skill or language added without an eval. `make evals`
+  now runs only the cases a change calls for and records results in `evals/record.json`; `make release` refuses
+  while any case is unrun or failing for the current files (`SKIP_EVALS="reason"` overrides). New cases cover
+  every listed skill, code safety rules, two agents and a control. New targets: `evals-all`, `evals-status`,
+  `evals-gate`.
+- The new tests found requests where a skill did not load, now fixed by clearer descriptions: `security-review`,
+  `untrusted-input`, `design-patterns`, `performance`, `dependency-management`, `project-navigator` and
+  `ai-assisted-development`. All 61
+  cases pass for these files.
+- A start-up hook adds one line (about 35 tokens) asking for the language guide before any code. For a very small
+  request, a query lookup by email, the guide had loaded in only 10 of 16 runs on its description alone.
+- `make release` can now ship a removal that its level allows; before, its own check stopped it.
+
 ## [0.4.0] - 2026-11-28
 
 - Shorter skill and agent descriptions. Claude Code gives all installed skills one list with a size limit and

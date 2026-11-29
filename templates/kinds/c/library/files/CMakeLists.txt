@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 project({{name}} VERSION 0.1.0 LANGUAGES C)
 
-# Set to the C standard you support (look up the current one; see the lang-c skill).
+# Set to the C standard you support (look up the current one; see the C guide in the languages skill).
 set(CMAKE_C_STANDARD <c-standard>)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)

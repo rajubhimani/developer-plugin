@@ -45,7 +45,7 @@ TEMPLATES = ROOT / "templates"
 LANGUAGES = ("python", "go", "rust", "node", "c", "cpp", "java")
 SHARED = ("Dockerfile", "compose.yaml", ".dockerignore", ".editorconfig", ".gitignore",
           "AGENTS.md", "CLAUDE.md")
-PYTHON_REFS = ROOT / "skills" / "lang-python" / "references"
+PYTHON_REFS = ROOT / "skills" / "languages" / "references" / "python"
 # Python projects get a uv multi-stage image, a Compose stack, a Settings class and the
 # check that its names agree with .env.example and the cluster. They replace the
 # generic Dockerfile, compose.yaml and .dockerignore.

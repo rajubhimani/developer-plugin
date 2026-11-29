@@ -1,6 +1,6 @@
 ---
 name: performance
-description: "Measure first, fix the biggest cost, guard it. Use when something is slow, before optimizing, or adding a cache or hot path."
+description: "Use when a page, query, job or program is slow or uses too much memory, or before optimizing or adding a cache. Measure first, then fix the biggest cost."
 metadata:
   verified: "2026-11-19"
 ---

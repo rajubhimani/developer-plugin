@@ -20,6 +20,9 @@ example is unclear, ask; do not guess.
 
 ## Steps
 
+0. Required before writing a test: load the `languages` skill and Read the guide and
+   idioms files it names for each language
+   under test (or the paths your brief gives). Skip only if no listed language is involved.
 1. Find the project's test layout, framework and check command from its config
    and neighbouring tests. Follow them.
 2. Choose how many tests with `testing-strategy`: scale to the damage a bug can
@@ -42,4 +45,5 @@ production file changed. Leave no process running.
 
 Only the skills above are loaded for you. Load another with the Skill tool when it applies:
 
+- `languages`: the required first step above.
 - `agent-handoff`: when you are unsure of the report shape.

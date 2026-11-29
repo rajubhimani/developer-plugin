@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: "Secrets, injection, authorization, dependencies, crypto. Use when reviewing changes to auth, user data, external input or deployment."
+description: "Required checklist before merging or approving anything that takes user input, uploads, logins, user data, secrets, dependencies or deployment. Use when asked what to check for security."
 metadata:
   verified: "2026-11-17"
 ---

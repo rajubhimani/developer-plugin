@@ -15,5 +15,5 @@ curl localhost:8080/actuator/health/readiness
 
 Layers and rules: [docs/architecture.md](docs/architecture.md). Settings are environment
 variables (`APP_PORT`, `APP_SHUTDOWN_TIMEOUT`); see `src/main/resources/application.yml`. Build
-the container image from the layered jar (see the lang-java skill and the docker skill) and run
+the container image from the layered jar (see the Java guide in the languages skill and the docker skill) and run
 it as in the kubernetes skill.

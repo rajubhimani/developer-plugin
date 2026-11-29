@@ -54,4 +54,4 @@ says otherwise; look up the exact current criteria.
 
 ## Related
 
-`lang-typescript-react`, `testing-strategy`, `code-review-checklist`.
+`languages`, `testing-strategy`, `code-review-checklist`.

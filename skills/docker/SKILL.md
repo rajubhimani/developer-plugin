@@ -57,8 +57,8 @@ for current instruction syntax before relying on a flag.
 ## Per language
 
 The recipe differs by language: dependency layer, runtime base, signal handling and
-memory settings. See the idioms guide inside each `lang-*` skill; the Python
-templates and guide are in the `lang-python` skill's references folder. For running images in a
+memory settings. See each language's idioms guide in the `languages` skill; the Python
+templates and container guide are in the `python` folder of its references. For running images in a
 cluster see `kubernetes`.
 
 ## Build gates

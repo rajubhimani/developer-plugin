@@ -1,6 +1,6 @@
 ---
 name: ai-assisted-development
-description: "Working with AI coding assistants: scoped tasks, short context, token-efficient prompts. Use when delegating code or reviewing generated changes."
+description: "Load before advising on work given to an AI or coding assistant: how to scope and prompt it, plan, keep context and token cost low, and check or review what it generated."
 metadata:
   verified: "2026-11-25"
 ---

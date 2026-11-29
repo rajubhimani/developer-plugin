@@ -67,13 +67,7 @@ just what it needs. Every skill records when it was checked (`metadata.verified`
 | `docs-and-index` | Docs and index pages for code |
 | `project-navigator` | Finding things across a projects folder |
 | `code-review-checklist` | Reviewing a change |
-| `lang-python` | Python setup and gates (uv, ruff, pyright, pytest) |
-| `lang-rust` | Rust setup and gates (clippy, rustfmt, cargo-deny) |
-| `lang-go` | Go setup and gates (golangci-lint v2, govulncheck) |
-| `lang-typescript-react` | React and TypeScript (Vite, ESLint, Vitest, Playwright) |
-| `lang-c` | C setup and gates (current standard, sanitizers, clang-tidy) |
-| `lang-cpp` | C++ setup and gates (CMake presets, clang-tidy, sanitizers) |
-| `lang-java` | Java setup and gates (current LTS JDK, Gradle catalog, static analysis) |
+| `languages` | Python, Rust, Go, TypeScript and React, Java, C and C++: setup and gates, one guide each |
 | `repo-layout` | Monorepo or polyrepo, changed-only builds, versioning |
 | `repo-api-and-ui` | Contract-first APIs, compatibility, contract tests |
 | `architecture-monolith-vs-services` | Modular monolith first, split on evidence |
@@ -115,10 +109,11 @@ just what it needs. Every skill records when it was checked (`metadata.verified`
 
 The CI template is in `skills/ci-cd/references/github-actions.yml`.
 
-Each language skill has `references/idioms.md` (how that language handles errors,
-concurrency, configuration, logging, testing, security and its container image).
-`lang-python` also ships a uv multi-stage Dockerfile, a Compose stack, `.env.example`
-and `.dockerignore` templates, and a guide to running Python under Docker, Compose
+`languages` is a map to one folder per language under `skills/languages/references/`, so only the
+guide a task needs is read. Each folder has `guide.md` and `idioms.md` (how that language handles
+errors, concurrency, configuration, logging, testing, security and its container image). The Python
+folder also ships a uv multi-stage Dockerfile, a Compose stack, `.env.example` and `.dockerignore`
+templates, and a guide to running Python under Docker, Compose
 and Kubernetes. `kubernetes` ships an annotated manifest set, the `.env` to cluster
 config flow, and a Kustomize layout.
 
@@ -158,6 +153,10 @@ plugin aligned: manifests agree, every skill is dated and free of hard-coded
 versions, every language has the standard make targets, `init-project` never
 overwrites, and the umbrella setup never changes a repo. Add a test when you add
 a feature, the same way you add a check to the rules.
+
+Skills and agents are also tested in real sessions, because wording changes can stop a skill from
+loading. `make evals` runs only what your change calls for, and `make release` refuses while any of
+those tests is unrun or failing. See [evals/README.md](evals/README.md).
 
 ## Keeping a project aligned
 

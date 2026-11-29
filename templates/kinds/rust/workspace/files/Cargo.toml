@@ -10,7 +10,7 @@ license = "<spdx-license-id>"
 repository = "<repository-url>"
 
 # Declare every dependency version once here; members write `name.workspace = true`.
-# Binaries pin what they need; libraries keep ranges loose (see the lang-rust skill).
+# Binaries pin what they need; libraries keep ranges loose (see the Rust guide in the languages skill).
 [workspace.dependencies]
 {{workspace_dependencies}}
 

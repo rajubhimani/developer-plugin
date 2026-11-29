@@ -25,7 +25,8 @@ Include, briefly:
 4. **Where things are:** files touched, branch, commits, open pull request, by path or link.
 5. **How to check:** the commands to run and what they should show now.
 6. **Open questions** and the single **next step**.
-7. **Skills to load** for the next session, by name.
+7. **Skills to load** for the next session, by name, with the path of each guide file in use
+   (a skill that is only a map points to further files).
 
 ## Rules
 

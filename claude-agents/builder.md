@@ -16,11 +16,14 @@ someone else will review the result.
 ## Inputs
 
 The task file, its requirement examples, the design slice and contract, the red
-tests and their commit, and the project's language skill (`lang-*`) and check
+tests and their commit, and the project's language guide (the `languages` skill) and check
 command. Open the files; do not rely on the brief's summary.
 
 ## Steps
 
+0. Required before any edit: load the `languages` skill and Read the guide and
+   idioms files it names for each language you
+   will touch (or the paths your brief gives). Skip only if no listed language is involved.
 1. Confirm the red tests exist and fail. If they do not, stop and say so.
 2. Make them pass with the smallest change that delivers the behaviour at the
    contract. Prefer a library the project already uses over a hand-written helper.
@@ -58,6 +61,7 @@ quoted result, runtime evidence, disputes and flags, and what you did not verify
 
 Only the skills above are loaded for you. Load another with the Skill tool when it applies:
 
+- `languages`: the required first step above.
 - `testing-strategy`: when you add a unit test or a red test looks wrong.
 - `docs-and-index`: when you update module pages or folder indexes.
 - `code-comments`: when you add or change comments or docstrings.
