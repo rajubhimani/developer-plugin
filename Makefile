@@ -25,7 +25,7 @@
 #   make versions                 print the current stable release of common tools
 #   make token-cost               estimate what the plugin costs in context
 #   make honest-tests             fail if this branch weakened the tests (BASE=<ref>)
-#   make evals                    check that skills still trigger (uses your Claude account, about $6)
+#   make evals                    check that skills still trigger (uses your Claude account, about $10)
 
 PY       := python3
 PLUGIN   := developer-plugin
@@ -35,7 +35,7 @@ PROJECTS ?=
 .DEFAULT_GOAL := help
 .PHONY: help test check validate sync-rules release release-level releases install-claude uninstall-claude \
 	install-codex uninstall-codex install-antigravity uninstall-antigravity install-copilot \
-	install-all update-clis check-install navigator workspace versions init-project structure-check token-cost honest-tests evals quality-evals
+	install-all update-clis check-install navigator workspace versions init-project structure-check token-cost honest-tests evals evals-all evals-status evals-gate quality-evals
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-22s %s\n", $$1, $$2}'
@@ -53,7 +53,8 @@ check: ## Validate and test (the gate before a commit or release)
 sync-rules: ## Regenerate the skill and rules/AGENTS.md from rules/coding-standards.md
 	@$(PY) scripts/sync_rules.py
 
-release: validate test ## Bump the version: make release LEVEL=patch|minor|major|auto
+release: export RELEASE_LEVEL = $(LEVEL)
+release: validate test evals-gate ## Bump the version: make release LEVEL=patch|minor|major|auto
 	@$(PY) scripts/release.py bump $(LEVEL)
 
 release-level: ## Show the lowest version level the changes since the last tag allow
@@ -120,5 +121,14 @@ honest-tests: ## Fail if this branch weakened the tests (BASE=<ref>, default ori
 quality-evals: ## Compare answers with and without the plugin (opt-in: real sessions, costs more than evals)
 	@claude plugin eval . --eval-dir quality --trust-plugin --runs 5 --threshold 0 -j 4 --ablation with-without --no-publish --max-cost-usd 12
 
-evals: ## Check that skills still trigger, with claude plugin eval (opt-in: runs real sessions, about $6)
-	@claude plugin eval . --trust-plugin --runs 3 --threshold 0.66 -j 4 --ablation none --no-publish --max-cost-usd 12
+evals: ## Run only the evals your changes call for (opt-in: real sessions; MAX=dollars, CASE=pattern)
+	@$(PY) scripts/evals.py run $(if $(CASE),--case "$(CASE)",) $(if $(MAX),--max-cost $(MAX),) $(if $(RUNS),--runs $(RUNS),)
+
+evals-all: ## Run every eval case in full (the most expensive check)
+	@$(PY) scripts/evals.py run --all --max-cost $(or $(MAX),30)
+
+evals-status: ## Show which evals need a run and why (free)
+	@$(PY) scripts/evals.py status
+
+evals-gate: ## Fail unless every eval passed for the current files (SKIP_EVALS="reason" overrides)
+	@$(if $(SKIP_EVALS),echo "evals skipped: $(SKIP_EVALS)",$(PY) scripts/evals.py gate)

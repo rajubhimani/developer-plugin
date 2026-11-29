@@ -1,6 +1,6 @@
 ---
 name: design-patterns
-description: "Design patterns and when not to use them. Use when designing a module, adding an abstraction, or untangling over-engineered code."
+description: "Use when if or switch chains grow with each new case, when adding an abstraction, or untangling over-engineered code. Which design pattern fits, and when none does."
 metadata:
   verified: "2026-11-19"
 ---
@@ -63,5 +63,5 @@ decision record (see `architecture-decisions`).
 
 ## Current tools
 
-Idioms differ by language; follow the language skill (`lang-*`) for how a pattern
+Idioms differ by language; follow the language guide (`languages`) for how a pattern
 is spelled there. Many patterns are one function or one type in a modern language.

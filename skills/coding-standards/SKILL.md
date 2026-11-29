@@ -6,6 +6,8 @@ metadata:
 ---
 
 These rules apply to every task that writes or changes code.
+Before writing or editing code, even one function, load the `languages` skill and read
+the guide for that language. It holds required rules that are not repeated here.
 
 ## Versions
 

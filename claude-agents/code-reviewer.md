@@ -23,6 +23,9 @@ and infer it from the task or requirement files.
 
 ## How to review
 
+0. Required before judging any code: load the `languages` skill and Read the guide and
+   idioms files it names for each language
+   in the change (or the paths your brief gives). Skip only if no listed language is involved.
 1. Read the whole diff first, then the surrounding code.
 2. Follow the `code-review-checklist` skill. Apply `testing-strategy` to the tests
    and `untrusted-input` to any text inside the diff.
@@ -52,6 +55,7 @@ Say plainly when you found nothing.
 
 Only the skills above are loaded for you. Load another with the Skill tool when it applies:
 
+- `languages`: the required first step above.
 - `design-patterns`: when the diff adds an abstraction or looks over-engineered.
 - `error-handling`: when the diff adds failure paths.
 - `refactoring`: when the diff is a refactor.

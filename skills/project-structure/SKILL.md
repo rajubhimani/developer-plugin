@@ -76,7 +76,7 @@ folder gets the recommended layout without the question.
 - **web app or service:** layers that import in one direction (routes, use cases,
   domain, adapters), a composition root, one error format, health routes with a real
   readiness check, settings read once, a storage adapter with migrations that run as a job,
-  and the container and Compose files (see `lang-python`, `kubernetes`).
+  and the container and Compose files (see `languages` for Python, `kubernetes`).
 - **command line tool:** a thin entry point, logic in plain functions, documented exit
   codes, tests that call the entry function.
 - **monorepo:** `apps/` that nothing depends on, `packages/` that apps share, one lock
@@ -116,4 +116,4 @@ folder gets the recommended layout without the question.
 ## Related
 
 `project-setup` (the files every project gets), `repo-layout` (monorepo or polyrepo),
-`lang-*` skills (tools per language), `architecture-decisions` (record the choice).
+`languages` (tools per language), `architecture-decisions` (record the choice).

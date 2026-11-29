@@ -51,8 +51,8 @@ Specification at the Compose documentation site. Use the file name `compose.yaml
   appears in a cluster. Also test the stop time without it, and use exec-form
   commands.
 - Run the same image target that you ship in a CI smoke test with `up --wait`.
-- A Python example stack (file `compose.python.yaml`) is in the `lang-python`
-  skill's references folder.
+- A Python example stack (file `compose.python.yaml`) is in the `languages`
+  skill, in the `python` folder of its references.
 
 ## Checks
 

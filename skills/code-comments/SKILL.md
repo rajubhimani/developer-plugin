@@ -32,7 +32,7 @@ language standard. Use the team's name format.
 ## Docstrings
 
 - Public modules, classes and functions get a docstring in the language's usual
-  style (see the matching `lang-*` skill). Say what the thing is for and when to use it.
+  style (see the matching guide in `languages`). Say what the thing is for and when to use it.
 - A docstring describes the contract: inputs, outputs, errors. It does not repeat
   the implementation.
 

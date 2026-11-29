@@ -48,7 +48,8 @@ variables (deploy). Reviewers may raise the risk, never lower it.
 Give each agent one short brief with six parts, pointers not pasted content:
 
 1. Objective: what to produce, in one or two sentences.
-2. Inputs: paths to read (task, requirement IDs, design note, diff range).
+2. Inputs: paths to read (task, requirement IDs, design note, diff range), and any guide file you
+   already identified, such as a language guide from `languages`.
 3. Outputs: the exact files it may write; everything else is off limits.
 4. Boundaries: what is out of scope.
 5. Checks: the commands to run (`make check`, a test file) and what to quote.

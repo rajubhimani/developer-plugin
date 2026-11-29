@@ -1,8 +1,8 @@
 ---
 type: tool_used
 tool: Skill
-input_match: lang-python
+input_match: languages
 weight: 1
 ---
 
-The lang-python skill should be loaded for this request.
+The languages skill should be loaded for this request.

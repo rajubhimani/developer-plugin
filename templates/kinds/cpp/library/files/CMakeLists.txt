@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 project({{name}} VERSION 0.1.0 LANGUAGES CXX)
 
-# Set to the C++ standard you support (look up the current one; see the lang-cpp skill).
+# Set to the C++ standard you support (look up the current one; see the C++ guide in the languages skill).
 set(CMAKE_CXX_STANDARD <cxx-standard>)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)

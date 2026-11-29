@@ -1,4 +1,4 @@
-# Policy for `cargo deny check` (see the lang-rust skill). Review the license list with
+# Policy for `cargo deny check` (see the Rust guide in the languages skill). Review the license list with
 # your legal owner; add a license only after checking that it suits the project.
 
 [licenses]

@@ -54,7 +54,7 @@ Build a service image with the repository root as the build context so the lock
 file and the sibling packages it needs are available, for example
 `docker build -f apps/<member>/Dockerfile .`. Install with `uv sync --locked
 --package <member>`; copy the lock file and each member's `pyproject.toml` first so
-the dependency layer stays cached (see the lang-python skill).
+the dependency layer stays cached (see the Python guide in the languages skill).
 
 ## Members
 

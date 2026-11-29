@@ -7,6 +7,8 @@ and never touch a real projects folder.
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import os
 import re
@@ -105,22 +107,32 @@ class SkillReferenceTests(unittest.TestCase):
         missing = []
         for skill in sorted((ROOT / "skills").glob("*/SKILL.md")):
             text = skill.read_text(encoding="utf-8")
-            for ref in set(re.findall(r"references/[A-Za-z0-9_.\-]+", text)):
-                if not (skill.parent / ref).is_file():
+            for ref in set(re.findall(r"references/[A-Za-z0-9_./\-]*[A-Za-z0-9_\-]", text)):
+                if not (skill.parent / ref).exists():
                     missing.append(f"{skill.parent.name}: {ref}")
         self.assertEqual(missing, [])
 
     def test_every_language_has_an_idioms_guide(self) -> None:
-        for skill in sorted((ROOT / "skills").glob("lang-*")):
-            self.assertTrue((skill / "references" / "idioms.md").is_file(), skill.name)
+        folders = sorted(p for p in (ROOT / "skills" / "languages" / "references").iterdir() if p.is_dir())
+        self.assertEqual(len(folders), 7)
+        for folder in folders:
+            for name in ("guide.md", "idioms.md"):
+                self.assertTrue((folder / name).is_file(), f"{folder.name}/{name}")
+
+    def test_the_language_map_lists_every_folder_and_stays_small(self) -> None:
+        base = ROOT / "skills" / "languages"
+        text = (base / "SKILL.md").read_text(encoding="utf-8")
+        listed = set(re.findall(r"(?m)^\| `([a-z-]+)` \|", text))
+        self.assertEqual(listed, {p.name for p in (base / "references").iterdir() if p.is_dir()})
+        self.assertLess(len(text), 1200, "the map is read before every guide; keep it small")
 
     def test_python_container_templates_exist(self) -> None:
-        refs = ROOT / "skills" / "lang-python" / "references"
+        refs = ROOT / "skills" / "languages" / "references" / "python"
         for name in ("Dockerfile.python", "compose.python.yaml", "env.example", "dockerignore.python", "containers.md"):
             self.assertTrue((refs / name).is_file(), name)
 
     def test_python_dockerfile_follows_its_own_rules(self) -> None:
-        text = (ROOT / "skills" / "lang-python" / "references" / "Dockerfile.python").read_text(encoding="utf-8")
+        text = (ROOT / "skills" / "languages" / "references" / "python" / "Dockerfile.python").read_text(encoding="utf-8")
         self.assertIn("--no-install-project", text)  # dependency layer apart from source
         self.assertIn("--mount=type=cache", text)
         self.assertIn("USER 10001", text)  # numeric non-root user
@@ -128,7 +140,7 @@ class SkillReferenceTests(unittest.TestCase):
         self.assertTrue(cmd and all(line.startswith("CMD [") for line in cmd), "CMD must be exec form")
 
     def test_compose_templates_have_no_version_key(self) -> None:
-        text = (ROOT / "skills" / "lang-python" / "references" / "compose.python.yaml").read_text(encoding="utf-8")
+        text = (ROOT / "skills" / "languages" / "references" / "python" / "compose.python.yaml").read_text(encoding="utf-8")
         self.assertNotRegex(text, r"(?m)^version:")
 
     def test_kubernetes_example_keeps_secrets_out(self) -> None:
@@ -300,7 +312,7 @@ class EnvCheckTests(unittest.TestCase):
             "except Exception as e:\n    assert 'database_url' in str(e)\n"
             "print('ok')\n"
         )
-        result = run([sys.executable, "-c", code, str(ROOT / "skills" / "lang-python" / "references")])
+        result = run([sys.executable, "-c", code, str(ROOT / "skills" / "languages" / "references" / "python")])
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ok", result.stdout)
 
@@ -974,17 +986,23 @@ class EvalSuiteTests(unittest.TestCase):
     def test_there_are_cases(self) -> None:
         self.assertGreaterEqual(len(self.CASES), 8)
 
-    def test_each_case_expects_a_real_skill_to_load(self) -> None:
+    def test_each_case_has_graders_that_name_real_things(self) -> None:
         for case in self.CASES:
             with self.subTest(case=case.name):
                 graders = sorted((case / "graders").glob("*.md"))
                 self.assertTrue(graders, "a case needs a grader")
-                text = graders[0].read_text(encoding="utf-8")
-                self.assertIn("type: tool_used", text)
-                self.assertIn("tool: Skill", text)
-                skill = re.search(r"(?m)^input_match: (\S+)$", text).group(1)
-                self.assertTrue((ROOT / "skills" / skill / "SKILL.md").is_file(), f"{skill} is not a skill")
-                self.assertIn("Skill", (case / "prompt.md").read_text(encoding="utf-8").split("\n---\n")[0])
+                head = (case / "prompt.md").read_text(encoding="utf-8").split("\n---\n")[0]
+                self.assertIn("Skill", head, "the case must allow the Skill tool")
+                for grader in graders:
+                    text = grader.read_text(encoding="utf-8")
+                    named = re.search(r"(?m)^input_match: (\S+)$", text)
+                    if named and "tool: Skill" in text:
+                        self.assertTrue((ROOT / "skills" / named[1] / "SKILL.md").is_file(), f"{named[1]} is not a skill")
+                    if named and "tool: Agent" in text:
+                        self.assertTrue((ROOT / "claude-agents" / f"{named[1]}.md").is_file(), f"{named[1]} is not an agent")
+                    if pattern := re.search(r"(?m)^pattern: '(.*)'$", text):
+                        re.compile(pattern[1])
+                        self.assertNotRegex(pattern[1], r"\(\?[a-z]+\)", "inline flags are not supported: use 'flags:'")
 
     def test_run_output_is_not_committed(self) -> None:
         self.assertIn("evals/results/", (ROOT / ".gitignore").read_text(encoding="utf-8"))
@@ -1018,6 +1036,154 @@ class ListingBudgetTests(unittest.TestCase):
             with self.subTest(case=case.name):
                 self.assertEqual(len(list((case / "graders").glob("*.md"))), 4)
         self.assertIn("quality/results/", (ROOT / ".gitignore").read_text(encoding="utf-8"))
+
+
+class EvalCoverageTests(unittest.TestCase):
+    """A change cannot add something untested: each part of the plugin must have an eval that checks it."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        sys.path.insert(0, str(SCRIPTS))
+        import evals
+
+        cls.evals = evals
+        cls.cases = evals.cases(ROOT)
+
+    def matched(self, tool: str) -> set[str]:
+        return {name for case in self.cases for name in self.evals.grader_matches(case, tool)}
+
+    def test_every_listed_skill_has_a_case(self) -> None:
+        listed = {f for f in SKILL_FOLDERS
+                  if "disable-model-invocation: true" not in (ROOT / "skills" / f / "SKILL.md").read_text(encoding="utf-8")}
+        self.assertEqual(sorted(listed - self.matched("Skill")), [], "add evals/<name>/ for each new skill")
+
+    def test_every_language_has_a_case_that_reads_its_guide(self) -> None:
+        read = self.matched("Read")
+        for folder in sorted((ROOT / "skills" / "languages" / "references").iterdir()):
+            with self.subTest(language=folder.name):
+                self.assertTrue(any(f"/{folder.name}/guide" in m for m in read), "add evals/lang-<name>/")
+
+    def test_agents_that_must_read_a_guide_are_checked(self) -> None:
+        self.assertTrue({"code-reviewer", "test-writer"} <= self.matched("Agent"))
+        for agent in ("builder", "code-reviewer", "test-writer"):
+            with self.subTest(agent=agent):
+                self.assertIn("load the `languages` skill", (ROOT / "claude-agents" / f"{agent}.md").read_text(encoding="utf-8"))
+
+    def test_read_only_agents_cannot_edit(self) -> None:
+        for agent in ("code-reviewer", "security-reviewer", "deploy-reviewer", "debugger"):
+            with self.subTest(agent=agent):
+                head = (ROOT / "claude-agents" / f"{agent}.md").read_text(encoding="utf-8").split("\n---\n")[0]
+                tools = re.search(r"(?m)^tools: (.*)$", head)[1]
+                self.assertFalse({"Write", "Edit"} & {t.strip() for t in tools.split(",")})
+
+    def test_there_is_a_control_and_behaviour_and_critical_cases(self) -> None:
+        tags = [self.evals.tags(c) for c in self.cases]
+        for tag in ("control", "behaviour", "critical", "agent"):
+            with self.subTest(tag=tag):
+                self.assertTrue(any(tag in t for t in tags))
+
+    def test_skill_names_in_related_and_on_demand_lists_exist(self) -> None:
+        files = [*(ROOT / "skills").glob("*/SKILL.md"), *(ROOT / "claude-agents").glob("*.md")]
+        for path in files:
+            text = path.read_text(encoding="utf-8")
+            for section in re.findall(r"(?ms)^## (?:Related|Load on demand)\n(.*?)(?=^## |\Z)", text):
+                names = re.findall(r"(?m)^- `([a-z0-9-]+)`:", section) if "- `" in section else re.findall(r"`([a-z0-9-]+)`", section)
+                for name in names:
+                    with self.subTest(file=path.relative_to(ROOT).as_posix(), name=name):
+                        self.assertIn(name, SKILL_FOLDERS)
+
+
+class EvalRunnerTests(unittest.TestCase):
+    """Only what changed is re-run, failures are never recorded as passes, and a release is gated."""
+
+    def setUp(self) -> None:
+        sys.path.insert(0, str(SCRIPTS))
+        import evals
+
+        self.evals = evals
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        for name in ("alpha", "beta"):
+            self.write(f"skills/{name}/SKILL.md", f'---\nname: {name}\ndescription: "{name} things"\n---\nbody\n')
+            self.write(f"evals/{name}/prompt.md", f"---\ntags: [{'critical' if name == 'beta' else 'triggering'}]\n---\n\nask\n")
+            self.write(f"evals/{name}/graders/skill-fired.md", f"---\ntype: tool_used\ntool: Skill\ninput_match: {name}\n---\n")
+        (self.root / "claude-agents").mkdir()
+
+    def write(self, name: str, text: str) -> None:
+        path = self.root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+
+    def fake(self, passed: dict, stop: str = ""):
+        def runner(case, runs, root):
+            got = min(passed.get(case.name, runs), runs)
+            return {"passed": got, "runs": runs, "cost": 0.1, "failed": [] if got == runs else ["g"],
+                    "stop": bool(stop), "error": stop}
+        return runner
+
+    def run_all(self, passed: dict | None = None, **kw) -> int:
+        chosen = [(c, runs) for c, _, runs in self.evals.plan(self.root)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            return self.evals.run(chosen, 5.0, 2, self.root, self.fake(passed or {}, **kw))
+
+    def states(self) -> dict:
+        record = self.evals.load(self.root)
+        return {c.name: self.evals.state(c, record, self.root) for c in self.evals.cases(self.root)}
+
+    def test_new_cases_need_a_run_and_a_pass_clears_them(self) -> None:
+        self.assertEqual(self.states(), {"alpha": "new", "beta": "new"})
+        self.assertEqual(self.run_all(), 0)
+        self.assertEqual(self.states(), {"alpha": "ok", "beta": "ok"})
+
+    def test_a_changed_skill_reruns_only_its_own_case(self) -> None:
+        self.run_all()
+        self.write("skills/alpha/SKILL.md", '---\nname: alpha\ndescription: "alpha things"\n---\nnew body\n')
+        self.assertEqual(self.states(), {"alpha": "changed", "beta": "ok"})
+
+    def test_a_changed_description_asks_others_for_one_run(self) -> None:
+        self.run_all()
+        self.write("skills/alpha/SKILL.md", '---\nname: alpha\ndescription: "new words"\n---\nbody\n')
+        need = {c.name: (why, runs) for c, why, runs in self.evals.plan(self.root)}
+        self.assertEqual(need, {"alpha": ("changed", 3), "beta": ("listing", 1)})
+        self.assertEqual(self.run_all(), 0)
+        self.assertEqual(self.states(), {"alpha": "ok", "beta": "ok"})
+
+    def test_two_of_three_passes_except_for_a_critical_case(self) -> None:
+        self.assertEqual(self.run_all({"alpha": 2, "beta": 2}), 1)
+        self.assertEqual(self.states(), {"alpha": "ok", "beta": "failed"})
+
+    def test_a_failed_case_needs_more_runs_to_clear(self) -> None:
+        self.run_all({"beta": 2})
+        need = {c.name: (why, runs) for c, why, runs in self.evals.plan(self.root)}
+        self.assertEqual(need, {"beta": ("failed", self.evals.RETRY_RUNS)})
+
+    def test_a_usage_limit_records_nothing(self) -> None:
+        self.assertEqual(self.run_all(stop="you hit your 5-hour limit"), 1)
+        self.assertEqual(self.states(), {"alpha": "new", "beta": "new"})
+
+    def test_one_run_never_counts_as_a_full_pass(self) -> None:
+        chosen = [(c, 1) for c in self.evals.cases(self.root)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.evals.run(chosen, 5.0, 2, self.root, self.fake({}), retry=False)
+        self.assertEqual(self.states(), {"alpha": "partial", "beta": "partial"})
+
+    def test_a_failed_result_is_kept_with_its_trace(self) -> None:
+        trace = self.root / "work" / "out" / "trace.jsonl"
+        self.write("work/out/trace.jsonl", "{}\n")
+        result = {"cases": [{"arms": {"with": [{"tracePath": str(trace), "graders": []}]}}]}
+        with contextlib.redirect_stdout(io.StringIO()):
+            folder = self.evals.keep("alpha", result, self.root)
+        self.assertTrue((folder / "result.json").is_file())
+        self.assertEqual((folder / "run-1.jsonl").read_text(encoding="utf-8"), "{}\n")
+        self.evals.discard(result)  # not a folder claude made: it must be left alone
+        self.assertTrue(trace.is_file())
+
+    def test_a_limit_inside_a_result_is_not_counted(self) -> None:
+        result = {"cases": [{"arms": {"with": [{"error": "exit 1: You've hit your 5-hour limit", "graders": []},
+                                               {"error": None, "graders": [{"name": "g", "passed": True}], "costUsd": 0.2}]}}]}
+        got = self.evals.summarise(result)
+        self.assertEqual((got["passed"], got["runs"], got["stop"]), (1, 1, True))
 
 
 class GitGuardTests(unittest.TestCase):
@@ -2106,6 +2272,9 @@ class SurfaceTests(unittest.TestCase):
 
     def repo(self, version: str = "0.1.0") -> Path:
         """Make a small tagged git repository holding a skill, an agent, a kind and a command."""
+        planned = os.environ.pop("RELEASE_LEVEL", None)  # a fixture must not inherit `make release`
+        if planned is not None:
+            self.addCleanup(os.environ.__setitem__, "RELEASE_LEVEL", planned)
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
@@ -2175,6 +2344,24 @@ class SurfaceTests(unittest.TestCase):
         for name in ("plugin.json", ".claude-plugin/plugin.json", "gemini-extension.json"):
             (root / name).write_text(json.dumps({"name": "p", "version": "0.2.0"}))
         self.assertEqual(run([sys.executable, str(root / "scripts" / "surface.py"), "--check"], cwd=root).returncode, 0)
+
+    def test_a_planned_release_level_lets_a_removal_through(self) -> None:
+        root = self.repo()
+        shutil.rmtree(root / "skills" / "alpha")
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import surface
+
+        before = os.environ.pop("RELEASE_LEVEL", None)
+        try:
+            self.assertTrue(surface.problems(root))
+            for level, blocked in (("patch", True), ("minor", False), ("auto", False)):
+                with self.subTest(level=level):
+                    os.environ["RELEASE_LEVEL"] = level
+                    self.assertEqual(bool(surface.problems(root)), blocked)
+        finally:
+            os.environ.pop("RELEASE_LEVEL", None)
+            if before is not None:
+                os.environ["RELEASE_LEVEL"] = before
 
     def test_after_1_0_a_removal_needs_a_major(self) -> None:
         root = self.repo(version="1.0.0")

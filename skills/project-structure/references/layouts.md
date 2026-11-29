@@ -27,7 +27,7 @@ secret is stored.
 
 ```text
 src/<package>/main.py        composition root: create_app() wires the layers
-src/<package>/settings.py    typed settings, read once (see lang-python)
+src/<package>/settings.py    typed settings, read once (see the Python guide in `languages`)
 src/<package>/api/           routes, request and response models, error format, health
 src/<package>/services/      use cases and the ports (Protocols) they need
 src/<package>/domain/        business rules, plain Python, no framework

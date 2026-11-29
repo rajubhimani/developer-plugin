@@ -18,6 +18,19 @@ One plugin recommends descriptions that state only when to use a skill. Ours kee
 and then the trigger, in the words people use, and the eval suite passes with them (see
 `evals/README.md`). Re-run `make evals` before and after any description change.
 
+## Group skills only where a task needs one member
+
+The seven language skills are one `languages` map with a guide per language: a task usually needs one,
+and the guide was read in every eval run. It saves about 190 tokens per session and costs about 2% more per language task now the map is
+short (a longer first map cost 8%). Its main gain is that a new language adds a table row, not a
+listed skill. Keep the map small, measure before grouping others, and keep skills that must fire on their own at the top level.
+
+## Python coding rules stay in the guide
+
+Moving "call by name" and "fixed sets of values" into the idioms file made the guide much smaller, and
+the rules were followed just as often (10 of 10 runs each way). It saved nothing on code tasks, which
+read both files, and a question that reads only the guide would lose the rules. So they stay.
+
 ## No `paths` field to hide language skills
 
 A probe skill limited to Go files stayed in the skill list, with its description, in an empty folder.

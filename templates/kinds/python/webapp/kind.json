@@ -38,24 +38,24 @@
   ],
   "shared": [
     {
-      "from": "skills/lang-python/references/Dockerfile.python",
+      "from": "skills/languages/references/python/Dockerfile.python",
       "to": "Dockerfile"
     },
     {
-      "from": "skills/lang-python/references/compose.python.yaml",
+      "from": "skills/languages/references/python/compose.python.yaml",
       "to": "compose.yaml"
     },
     {
-      "from": "skills/lang-python/references/dockerignore.python",
+      "from": "skills/languages/references/python/dockerignore.python",
       "to": ".dockerignore"
     },
     {
-      "from": "skills/lang-python/references/env.example",
+      "from": "skills/languages/references/python/env.example",
       "to": ".env.example",
       "member": true
     },
     {
-      "from": "skills/lang-python/references/settings.py",
+      "from": "skills/languages/references/python/settings.py",
       "to": "src/{{package}}/settings.py",
       "adopt": false,
       "member": true

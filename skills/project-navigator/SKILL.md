@@ -1,6 +1,6 @@
 ---
 name: project-navigator
-description: "Find projects through small docs instead of rescanning. Use for questions across several projects: where things live and how they connect."
+description: "Load before searching across repositories: which project does something, where it lives, how projects connect, or what command runs one. Reads small docs instead of rescanning."
 metadata:
   verified: "2026-11-07"
 ---
