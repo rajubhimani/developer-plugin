@@ -1,3 +1,9 @@
 {
-  "deprecated": []
+  "deprecated": [
+    {
+      "kind": "skill",
+      "name": "refresh-practices",
+      "successor": "none for users; it moves to .claude/skills/ in this repository for maintainers"
+    }
+  ]
 }

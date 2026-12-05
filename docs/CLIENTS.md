@@ -9,7 +9,7 @@ own manifest. The table lists what each client needs and how it was checked.
 | Codex | `plugin.json` | `skills/` | `AGENTS.md` | not used | `make install-codex` | Installed and enabled from its own copy |
 | GitHub Copilot CLI | `plugin.json` (Agent Plugins 1.0) | `skills/` | not generated | not used | `make install-copilot` | Installed from GitHub; reinstall after the branch is merged |
 | Antigravity | `plugin.json` | `skills/` | `rules/AGENTS.md` | `hooks.json` at root | `make install-antigravity` | Copied; shows in the app's plugin list |
-| Gemini CLI | `gemini-extension.json` | `skills/` | not generated | not used | `gemini extensions install <repo url>` | Validated with `gemini extensions validate`; all 54 skills load, agents are not offered |
+| Gemini CLI | `gemini-extension.json` | `skills/` | not generated | not used | `gemini extensions install <repo url>` | Validated with `gemini extensions validate`; all skills loaded when checked, agents are not offered |
 
 ## Agents
 
@@ -51,4 +51,3 @@ before the manifest existed report as unreadable until you re-run their installe
 - Copilot's direct installs from a git URL are deprecated. A marketplace will be
   needed eventually.
 - Copilot installs the default branch, so changes reach it only after they are merged.
-- Gemini CLI was removed: Antigravity replaces it for individual accounts.
