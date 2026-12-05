@@ -4,6 +4,15 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-04
+
+- `docs/CLIENTS.md` no longer says Gemini CLI support was removed (it came back in 0.3.0), and drops an
+  out-of-date skill count.
+- **Deprecated:** the `refresh-practices` skill. It maintains this plugin, using this repository's own
+  `make` targets, so users do not need it. A later release removes it from `skills/` and keeps it in
+  `.claude/skills/` for maintainers. There is nothing for users to migrate.
+- The coding rules are numbered in reading order again. The rules themselves are unchanged.
+
 ## [0.5.0] - 2026-11-28
 
 - The seven language skills are now one `languages` skill: a short map to a guide and an idioms file per

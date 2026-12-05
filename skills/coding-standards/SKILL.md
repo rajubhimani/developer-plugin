@@ -80,13 +80,13 @@ the guide for that language. It holds required rules that are not repeated here.
 
 ## Maintained code
 
-23. Choose maintained libraries. Before adding a dependency, check that it is
+20. Choose maintained libraries. Before adding a dependency, check that it is
     maintained: a release or commit within the last year or so, issues and
     security reports answered, not archived or marked deprecated, and a licence
     you can use. Prefer the standard library, then a library the project
     already uses, then a well-known maintained one. When a dependency you use
     stops being maintained, replace it with a maintained one as its own change.
-24. Update deprecated code when you find it. A deprecated API, call, option,
+21. Update deprecated code when you find it. A deprecated API, call, option,
     configuration key, dependency or practice found in code you read or change
     is replaced with its documented replacement now, as its own small change (a
     separate commit) with the tests green; do not leave it for later. The
@@ -94,13 +94,13 @@ the guide for that language. It holds required rules that are not repeated here.
     the replacement changes behaviour users can see, or the migration is too
     large for one change, say so, record a task with an owner, and follow
     `versioning-release`; do not leave it silently.
-25. Say what you replaced: list each deprecation and its replacement in the
+22. Say what you replaced: list each deprecation and its replacement in the
     commit message or the report.
 
 ## Git
 
-20. Commit or push only when the user asks.
-21. Commit messages, pull requests, code and docs carry no AI or tool
+23. Commit or push only when the user asks.
+24. Commit messages, pull requests, code and docs carry no AI or tool
     attribution. The user is the only author.
-22. Never rewrite pushed history without the user's explicit approval for
+25. Never rewrite pushed history without the user's explicit approval for
     that push.

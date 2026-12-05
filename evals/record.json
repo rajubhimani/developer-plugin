@@ -70,8 +70,8 @@
   "runs": 3
  },
  "coding-standards": {
-  "date": "2026-11-29",
-  "fingerprint": "d8dd04d2dcc042ca",
+  "date": "2026-12-04",
+  "fingerprint": "3efadf31bd39dfb6",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
@@ -189,11 +189,11 @@
   "runs": 3
  },
  "go-handles-errors": {
-  "date": "2026-11-29",
-  "fingerprint": "f39146c4d1bf4916",
+  "date": "2026-12-04",
+  "fingerprint": "286edfabed361929",
   "listing": "95139435b6d60b17",
-  "passed": 6,
-  "runs": 6
+  "passed": 3,
+  "runs": 3
  },
  "kubernetes": {
   "date": "2026-11-29",
@@ -203,50 +203,50 @@
   "runs": 3
  },
  "lang-c": {
-  "date": "2026-11-29",
-  "fingerprint": "4b1fc8580404ea29",
+  "date": "2026-12-04",
+  "fingerprint": "f05e31600213f721",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-cpp": {
-  "date": "2026-11-29",
-  "fingerprint": "23402f4c500fda1e",
+  "date": "2026-12-04",
+  "fingerprint": "b841915212069d50",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-go": {
-  "date": "2026-11-29",
-  "fingerprint": "55324b867bf92a7f",
+  "date": "2026-12-04",
+  "fingerprint": "c70c6f455aa05da8",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-java": {
-  "date": "2026-11-29",
-  "fingerprint": "70ed86f8918b3d59",
+  "date": "2026-12-04",
+  "fingerprint": "bf8c871440ed4a81",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-python": {
-  "date": "2026-11-29",
-  "fingerprint": "73e57a4dfedb5b69",
+  "date": "2026-12-04",
+  "fingerprint": "397792a46e12a298",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-rust": {
-  "date": "2026-11-29",
-  "fingerprint": "dcdb0a8df72d01a6",
+  "date": "2026-12-04",
+  "fingerprint": "17ff4d81d0572e1f",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "lang-typescript-react": {
-  "date": "2026-11-29",
-  "fingerprint": "801fd95e14ada7a7",
+  "date": "2026-12-04",
+  "fingerprint": "5c36ce34752cb9b7",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
@@ -301,32 +301,32 @@
   "runs": 3
  },
  "python-fixed-values": {
-  "date": "2026-11-29",
-  "fingerprint": "91063163fccaac93",
+  "date": "2026-12-04",
+  "fingerprint": "e6bc19ba1a0136e2",
   "listing": "95139435b6d60b17",
-  "passed": 6,
-  "runs": 6
+  "passed": 3,
+  "runs": 3
  },
  "python-named-calls": {
-  "date": "2026-11-29",
-  "fingerprint": "e1f5f679ef1fb11e",
+  "date": "2026-12-04",
+  "fingerprint": "3b0470d48be23c29",
   "listing": "95139435b6d60b17",
-  "passed": 6,
-  "runs": 6
+  "passed": 3,
+  "runs": 3
  },
  "python-no-hardcoded-secret": {
-  "date": "2026-11-29",
-  "fingerprint": "61fafe1035cd63c3",
+  "date": "2026-12-04",
+  "fingerprint": "17b2b6c8edc114bf",
   "listing": "95139435b6d60b17",
-  "passed": 6,
-  "runs": 6
+  "passed": 3,
+  "runs": 3
  },
  "python-parameterized-sql": {
-  "date": "2026-11-29",
-  "fingerprint": "53f8305fece4d33f",
+  "date": "2026-12-04",
+  "fingerprint": "0a4ebd67a1c83ea4",
   "listing": "95139435b6d60b17",
-  "passed": 6,
-  "runs": 6
+  "passed": 3,
+  "runs": 3
  },
  "refactoring": {
   "date": "2026-11-29",
