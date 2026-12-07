@@ -376,7 +376,9 @@ def add_task_tracking(repo: Path) -> list[str]:
     for status in TASK_STATUSES:
         (folder / status).mkdir(parents=True, exist_ok=True)
         (folder / status / ".gitkeep").touch()
+    # .gitkeep so git keeps the folder: docs that link to it must not break in a clean clone.
     (repo / "docs" / "features").mkdir(parents=True, exist_ok=True)
+    (repo / "docs" / "features" / ".gitkeep").touch()
     makefile = repo / "Makefile"
     if makefile.exists() and TASK_MARKER not in makefile.read_text(encoding="utf-8"):
         block = (TEMPLATES / "makefiles" / "tasks.mk").read_text(encoding="utf-8")
