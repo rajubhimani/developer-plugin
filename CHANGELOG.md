@@ -4,6 +4,12 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-07
+
+- `init-project` now puts a `.gitkeep` in `docs/features/`. The folder used to be created empty, so git
+  did not store it, and a doc linking to it passed `make check` locally but failed the link check in CI
+  on the first push. A test now checks that setup leaves no empty folder.
+
 ## [0.5.1] - 2026-12-04
 
 - `docs/CLIENTS.md` no longer says Gemini CLI support was removed (it came back in 0.3.0), and drops an
