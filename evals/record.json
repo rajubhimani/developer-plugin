@@ -231,8 +231,8 @@
   "runs": 3
  },
  "lang-python": {
-  "date": "2026-12-04",
-  "fingerprint": "397792a46e12a298",
+  "date": "2026-12-07",
+  "fingerprint": "d682c27ad775445f",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
@@ -301,29 +301,29 @@
   "runs": 3
  },
  "python-fixed-values": {
-  "date": "2026-12-04",
-  "fingerprint": "e6bc19ba1a0136e2",
+  "date": "2026-12-07",
+  "fingerprint": "4095b8a3fbfbcc73",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "python-named-calls": {
-  "date": "2026-12-04",
-  "fingerprint": "3b0470d48be23c29",
+  "date": "2026-12-07",
+  "fingerprint": "27e9465d182d3665",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "python-no-hardcoded-secret": {
-  "date": "2026-12-04",
-  "fingerprint": "17b2b6c8edc114bf",
+  "date": "2026-12-07",
+  "fingerprint": "cb747346ca325097",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
  },
  "python-parameterized-sql": {
-  "date": "2026-12-04",
-  "fingerprint": "0a4ebd67a1c83ea4",
+  "date": "2026-12-07",
+  "fingerprint": "57b132811b497bdd",
   "listing": "95139435b6d60b17",
   "passed": 3,
   "runs": 3
