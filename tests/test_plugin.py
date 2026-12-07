@@ -1659,6 +1659,18 @@ class GitSetupTests(unittest.TestCase):
             text = (Path(tmp) / "Makefile").read_text(encoding="utf-8")
             self.assertEqual(text.count("# tasks: start"), 1)
 
+    def test_init_project_leaves_no_empty_folder(self) -> None:
+        # Git drops empty folders, so a doc linking to one (docs/features/) passed locally
+        # and failed the link check in CI on the first push.
+        for language, kind in (("python", "webapp"), ("node", "webapp"), ("go", "service")):
+            with self.subTest(language=language), tempfile.TemporaryDirectory() as tmp:
+                run([sys.executable, str(SCRIPTS / "init_project.py"), tmp, language,
+                     "--kind", kind, "--name", "demo", "--no-input"])
+                root = Path(tmp)
+                empty = [p.relative_to(root).as_posix() for p in root.rglob("*")
+                         if p.is_dir() and ".git" not in p.parts and not any(p.iterdir())]
+                self.assertEqual(empty, [], "git does not keep empty folders")
+
 
 class StandingDecisionTests(unittest.TestCase):
     """Rejections and decisions are remembered in AGENTS.md, and reopening removes them."""
