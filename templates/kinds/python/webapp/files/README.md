@@ -10,14 +10,16 @@ docker compose up --build --wait      # app, database, migrations (python -m {{p
 curl http://127.0.0.1:8000/healthz
 ```
 
-Without containers: `uv sync && uv run uvicorn --factory {{package}}.main:create_app --reload`
-(the settings need `APP_DATABASE_URL` and `APP_API_KEY`; see `.env.example`).
+Without containers: `uv sync && make run` (the settings need `APP_DATABASE_URL` and
+`APP_API_KEY`; see `.env.example`).
 
 ## Develop
 
 ```bash
 make check         # format, lint, type-check, tests, settings check
 make structure-check   # layer rules (from the plugin: see docs/architecture.md)
+make migrate       # apply the migrations to APP_DATABASE_URL
+make migration MSG="add users"   # new migration from the model changes (EMPTY=1: blank)
 ```
 
 ## Layout

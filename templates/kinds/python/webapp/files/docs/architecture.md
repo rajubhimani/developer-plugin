@@ -40,6 +40,12 @@ main ──► api ──► services ──► domain
   service, a cluster as a Job that gets the database URL and no other secret
   (`MigrationSettings`). Make every migration backward compatible with the previous
   release (see the database-migrations skill).
+- Create a migration with `make migration MSG="add users"`: change the table models in
+  `adapters/sql.py`, start the database (`docker compose up -d db`), run `make migrate`,
+  then `make migration`. It compares the database with the models, writes the next
+  numbered file (0002, 0003, ...) and formats it; review it, since it misses renames.
+  `EMPTY=1` gives an empty file for a data change. There is no `alembic.ini` (the
+  configuration is built in `migrate.py`), so plain `alembic` commands do not work.
 - Readiness (`/readyz`) pings the database; liveness (`/healthz`) checks nothing else.
 
 ## Decisions
