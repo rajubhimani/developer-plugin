@@ -510,6 +510,12 @@ class ProjectKindTests(unittest.TestCase):
     # ---- the generated Python projects really run -------------------------------------
 
     def pytest(self, repo: Path, *paths: str, src: str = "src") -> subprocess.CompletedProcess[str]:
+        # Fill the Python version placeholder as a real project must before its first run;
+        # tools that read pyproject.toml (ruff, called by the migration tests) reject it.
+        here = f">={sys.version_info.major}.{sys.version_info.minor}"
+        for manifest in repo.rglob("pyproject.toml"):
+            text = manifest.read_text(encoding="utf-8")
+            manifest.write_text(text.replace(">=<oldest-supported-python>", here), encoding="utf-8")
         env = {**os.environ, "PYTHONPATH": os.pathsep.join(str(repo / s) for s in src.split(","))}
         return run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *paths], cwd=repo, env=env)
 
@@ -538,6 +544,35 @@ class ProjectKindTests(unittest.TestCase):
             result = self.pytest(Path(tmp), "tests/unit", "tests/api")
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(self.structure(Path(tmp)).returncode, 0)
+
+    def test_the_python_webapp_is_formatted_and_lint_clean(self) -> None:
+        # A new project's first `make check` runs ruff; template code must already pass it.
+        ruff = shutil.which("ruff")
+        if ruff is None:
+            self.skipTest("ruff is not installed here")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.init(Path(tmp), "python", "--kind", "webapp", "--name", "demo-app")
+            pyproject = Path(tmp) / "pyproject.toml"
+            pyproject.write_text(pyproject.read_text(encoding="utf-8").replace(
+                ">=<oldest-supported-python>", ">=3.13"), encoding="utf-8")
+            for args in (["format", "--check"], ["check"]):
+                result = run([ruff, *args, "src", "tests/unit", "tests/api"], cwd=Path(tmp))
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_the_python_webapp_has_migration_targets(self) -> None:
+        # No alembic.ini ships (the config is built in migrate.py), so plain `alembic revision`
+        # fails; the make targets are the documented way to apply and create migrations.
+        with tempfile.TemporaryDirectory() as tmp:
+            self.init(Path(tmp), "python", "--kind", "webapp", "--name", "demo-app")
+            makefile = (Path(tmp) / "Makefile").read_text(encoding="utf-8")
+            self.assertIn("uv run python -m demo_app.migrate\n", makefile)
+            self.assertIn('uv run python -m demo_app.migrate new "$(MSG)"', makefile)
+            self.assertIn("uvicorn --factory demo_app.main:create_app", makefile)
+            self.assertNotIn("{{", makefile)
+            if shutil.which("make"):
+                result = run(["make", "-s", "migration"], cwd=Path(tmp))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('usage: make migration MSG=', result.stdout + result.stderr)
 
     def test_the_python_monorepo_members_pass_together(self) -> None:
         try:

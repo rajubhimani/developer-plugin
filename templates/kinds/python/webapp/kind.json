@@ -65,5 +65,5 @@
       "to": "scripts/check_env.py"
     }
   ],
-  "makefile": "python.mk"
+  "makefile": "python-webapp.mk"
 }

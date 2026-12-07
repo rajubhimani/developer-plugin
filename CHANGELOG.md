@@ -4,6 +4,17 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07
+
+- The Python web app can now create migrations, not only apply them. `make migration MSG="add users"`
+  compares the database with the table models and writes the next numbered file (0002, 0003, ...),
+  formatted with ruff; `EMPTY=1` gives a blank one. `make migrate` applies them. Both go through
+  `python -m <package>.migrate` (`new` and `upgrade` commands), so the Alembic configuration stays in
+  code and no `alembic.ini` is needed; before, plain `alembic revision` failed with no way to create
+  a migration. The web app has its own Makefile template (`python-webapp.mk`), whose `run` target
+  now starts the app. Existing projects get the new `migrate.py` from `init-project UPDATE=1` if
+  they have not edited it; add the two make targets by hand (see the template).
+
 ## [0.5.2] - 2026-12-07
 
 - `init-project` now puts a `.gitkeep` in `docs/features/`. The folder used to be created empty, so git

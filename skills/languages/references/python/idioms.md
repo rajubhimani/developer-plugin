@@ -114,4 +114,6 @@ typing unless you add it. These practices keep the strengths and cover the costs
 - Use dependency injection the framework offers for settings and clients.
 - Return problem-details errors (see `api-design`). Add request-id middleware.
 - Run migrations as a separate step, not on every start (see
-  `database-migrations`).
+  `database-migrations`). In a web app made by this plugin, create one with
+  `make migration MSG="..."` and apply with `make migrate`; there is no `alembic.ini`
+  (the configuration is built in `migrate.py`), so plain `alembic` commands fail.
