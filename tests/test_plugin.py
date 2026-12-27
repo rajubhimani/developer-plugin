@@ -189,6 +189,19 @@ class EnvCheckTests(unittest.TestCase):
             self.assertIn("kept    src/app/settings.py", result.stdout)
             self.assertEqual(target.read_text(encoding="utf-8"), "mine\n")
 
+    def test_an_env_file_that_fell_behind_is_named_without_its_values(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = self.project(tmp)
+            example = (repo / ".env.example").read_text(encoding="utf-8")
+            local = repo / ".env"
+            local.write_text(example, encoding="utf-8")
+            self.assertNotIn("warning", self.check(repo).stdout)
+            local.write_text(example.replace("APP_LOG_LEVEL=", "# APP_LOG_LEVEL=") + "MINE=hush\n", encoding="utf-8")
+            result = self.check(repo)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("your .env has no APP_LOG_LEVEL;", result.stdout)
+            self.assertNotIn("hush", result.stdout)
+
     def test_the_shipped_templates_agree(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             result = self.check(self.project(tmp))

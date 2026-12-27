@@ -35,6 +35,9 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
   so `make format` no longer changes them and your own files in `scripts/` are still checked. Two
   smaller faults in the templates are fixed too: a type error in the alignment test and a line that
   was too long with some package names. Projects already set up: `init-project UPDATE=1`.
+- `make check-env` warns when your local `.env` lacks a key that `.env.example` has, so a setting added
+  later is noticed. It names keys only, never values, and does not fail. Projects already set up:
+  `init-project UPDATE=1`.
 
 ## [0.6.0] - 2026-12-07
 

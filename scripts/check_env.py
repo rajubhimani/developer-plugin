@@ -16,6 +16,9 @@ installed) and compares names:
     required field must be supplied there, each prefixed key must be a field, and a
     credential (SecretStr) must not be given as a plain value or in a ConfigMap.
 
+A local .env made before a setting was added is only warned about: it names the keys of
+.env.example that .env lacks, never a value.
+
 Exit 0 when they agree or there is no Settings class, 1 on a mismatch. Standard
 library only.
 """
@@ -222,6 +225,11 @@ def main(argv: list[str]) -> int:
     if cluster is not None:
         for path in cluster.plain_secret_manifests:
             print(f"warning: {path} has a plain Secret manifest; keep real values out of git")
+    local = root / ".env"
+    if local.is_file():
+        behind = sorted(read_env_keys(example) - read_env_keys(local))
+        if behind:
+            print(f"warning: your .env has no {', '.join(behind)}; .env.example explains them")
     for problem in problems:
         print(f"FAIL {problem}")
     if problems:
