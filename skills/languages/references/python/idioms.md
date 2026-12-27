@@ -61,6 +61,8 @@ typing unless you add it. These practices keep the strengths and cover the costs
 - JSON lines to standard output in production, readable console output locally,
   chosen by a setting. Bind request and trace ids once per request with context
   variables so every line carries them (see `observability`).
+- Configure logging once at start-up. Without it Python drops the app's own `info` lines, even
+  when the web server's appear. A web app made by this plugin does it in `logs.py`.
 - Pass values as fields, not by string formatting into the message. Never log
   secrets or personal data.
 

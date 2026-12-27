@@ -30,6 +30,9 @@ main ──► api ──► services ──► domain
   layer. When a feature grows, group by feature: `items/api.py`, `items/service.py`.
 - Settings are read once in `settings.py` and passed in (see the Settings class and
   `.env.example`; `make check-env` keeps them in step with the cluster config).
+- `logs.py` sets logging up once at start-up from `APP_LOG_LEVEL` (this package's lines) and
+  `APP_LOG_FORMAT` (`json` or `console`). The web server's lines use the same format, and
+  libraries write warnings and errors only. Each module uses `logging.getLogger(__name__)`.
 
 ## Storage and migrations
 

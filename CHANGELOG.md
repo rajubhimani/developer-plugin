@@ -26,6 +26,10 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 - The Python `settings.py` template no longer prints setting values, which may be passwords, when
   start-up validation fails. Projects already set up: add `hide_input_in_errors=True` to each
   `model_config`. `secrets-and-config` explains why.
+- `APP_LOG_LEVEL` and `APP_LOG_FORMAT` now work in the Python web app. Before, nothing read them and
+  the app's own info lines were lost. The new `logs.py` also writes the web server's lines in the
+  same format. Projects already set up: add `logs.py` and its test, and call `configure_logging` in
+  `create_app` as the template does.
 
 ## [0.6.0] - 2026-12-07
 
