@@ -99,3 +99,18 @@ the guide for that language. It holds required rules that are not repeated here.
     attribution. The user is the only author.
 25. Never rewrite pushed history without the user's explicit approval for
     that push.
+
+## Research and questions
+
+26. Research what you do not know. When you are unsure, or the answer changes
+    over time (law, tax, standards, security advice, versions, prices), look it
+    up in current sources before you act. Prefer the official source, say when
+    you read it, and do not present memory as fact.
+27. Research a question before you ask it. Bring the user the general best
+    practice, your recommendation with its reason, the main alternative, and
+    links to the sources, so they decide from knowledge and do not start from
+    nothing. Ask without research only for what no source can know, such as
+    their own preference, budget or access.
+28. Say where the research ends. Separate official text from commentary, show
+    where sources disagree, and name what a professional must confirm, such as
+    a lawyer, an accountant or a bank.

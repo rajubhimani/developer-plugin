@@ -4,6 +4,10 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 
 ## [Unreleased]
 
+- New standing rules 26 to 28, "Research and questions": look up what is unknown or changes over
+  time, research a question before asking the user and bring a recommendation with sources, and say
+  what the sources do not settle.
+
 ## [0.6.0] - 2026-12-07
 
 - The Python web app can now create migrations, not only apply them. `make migration MSG="add users"`
