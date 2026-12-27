@@ -30,6 +30,11 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
   the app's own info lines were lost. The new `logs.py` also writes the web server's lines in the
   same format. Projects already set up: add `logs.py` and its test, and call `configure_logging` in
   `create_app` as the template does.
+- A new Python project passes its first `make lint`. Before, ruff reported about 90 errors in the
+  scripts and the alignment test that the plugin manages. Those files now opt out of ruff themselves,
+  so `make format` no longer changes them and your own files in `scripts/` are still checked. Two
+  smaller faults in the templates are fixed too: a type error in the alignment test and a line that
+  was too long with some package names. Projects already set up: `init-project UPDATE=1`.
 
 ## [0.6.0] - 2026-12-07
 

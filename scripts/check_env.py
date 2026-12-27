@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """Check that the Settings class, .env.example and the cluster manifests agree.
 
 Usage: python3 scripts/check_env.py [--root DIR] [--settings FILE] [--example FILE]

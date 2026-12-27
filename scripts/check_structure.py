@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """Check that a project's layout follows the best practice for what it is.
 
 Usage: python3 scripts/check_structure.py [REPO] [--strict]

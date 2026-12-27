@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """Check that this project follows the developer plugin's guidelines and stays aligned
 with its requirements and docs.
 
@@ -245,7 +248,7 @@ class RequirementTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)), "requirement IDs must be unique")
 
     def test_every_requirement_has_a_test(self) -> None:
-        covered = set()
+        covered: set[str] = set()
         for path in test_files():
             covered |= set(REQ_REF.findall(text(path)))
         for req in requirement_ids():

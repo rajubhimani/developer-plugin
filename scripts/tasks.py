@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """Track feature tasks as files under docs/tasks/<status>/.
 
 A task's status is its folder and its front matter; `move` keeps both in step.

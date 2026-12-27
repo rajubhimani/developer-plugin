@@ -576,19 +576,37 @@ class ProjectKindTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertEqual(self.structure(Path(tmp)).returncode, 0)
 
-    def test_the_python_webapp_is_formatted_and_lint_clean(self) -> None:
-        # A new project's first `make check` runs ruff; template code must already pass it.
+    def test_a_new_python_project_is_formatted_and_lint_clean(self) -> None:
+        # A new project's first `make check` runs ruff on the whole project, so run the same
+        # commands on every file, the ones the plugin manages included.
         ruff = shutil.which("ruff")
         if ruff is None:
             self.skipTest("ruff is not installed here")
-        with tempfile.TemporaryDirectory() as tmp:
-            self.init(Path(tmp), "python", "--kind", "webapp", "--name", "demo-app")
-            pyproject = Path(tmp) / "pyproject.toml"
-            pyproject.write_text(pyproject.read_text(encoding="utf-8").replace(
-                ">=<oldest-supported-python>", ">=3.13"), encoding="utf-8")
-            for args in (["format", "--check"], ["check"]):
-                result = run([ruff, *args, "src", "tests/unit", "tests/api"], cwd=Path(tmp))
-                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for kind in [kind for language, kind in STANDALONE if language == "python"]:
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as tmp:
+                self.init(Path(tmp), "python", "--kind", kind, "--name", "demo-app")
+                for pyproject in Path(tmp).rglob("pyproject.toml"):
+                    pyproject.write_text(pyproject.read_text(encoding="utf-8").replace(
+                        ">=<oldest-supported-python>", ">=3.13"), encoding="utf-8")
+                makefile = (Path(tmp) / "Makefile").read_text(encoding="utf-8")
+                commands = re.findall(r"(?m)^\tuv run ruff (.*(?:check).*)$", makefile)
+                self.assertEqual(len(commands), 2, "make lint should check the format and the rules")
+                for command in commands:
+                    result = run([ruff, *command.split()], cwd=Path(tmp))
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_managed_python_files_opt_out_of_the_projects_formatter(self) -> None:
+        # Each project has its own line length and rules. Reformatting a managed file would also
+        # make `init-project UPDATE=1` treat it as edited. The project's own scripts stay checked.
+        for language, kind in STANDALONE:
+            with self.subTest(language=language, kind=kind), tempfile.TemporaryDirectory() as tmp:
+                self.init(Path(tmp), language, "--kind", kind, "--name", "demo-app")
+                managed = [*(Path(tmp) / "scripts").glob("*.py"), *(Path(tmp) / "tests" / "alignment").glob("*.py")]
+                self.assertTrue(managed)
+                for path in managed:
+                    lines = path.read_text(encoding="utf-8").splitlines()[:5]
+                    self.assertIn("# ruff: noqa", lines, path.name)
+                    self.assertIn("# fmt: off", lines, path.name)
 
     def test_the_python_webapp_has_migration_targets(self) -> None:
         # No alembic.ini ships (the config is built in migrate.py), so plain `alembic revision`

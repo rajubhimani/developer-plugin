@@ -24,4 +24,5 @@ def test_greet_rejects_an_empty_name() -> None:
 
 
 def test_private_modules_are_not_part_of_the_api() -> None:
-    assert not any(name.startswith("_") and name != "__version__" for name in {{package}}.__all__)
+    public = {{package}}.__all__
+    assert not any(name.startswith("_") and name != "__version__" for name in public)
