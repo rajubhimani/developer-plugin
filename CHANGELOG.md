@@ -7,6 +7,22 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 - New standing rules 26 to 28, "Research and questions": look up what is unknown or changes over
   time, research a question before asking the user and bring a recommendation with sources, and say
   what the sources do not settle.
+- `make task-new` takes several requirements: `REQ="REQ-001 REQ-002"`. Before, the second one
+  stopped it with an unknown argument. Projects already set up: `init-project UPDATE=1` refreshes the
+  Makefile if you have not edited it; otherwise copy the `task-new` target from `tasks.mk`.
+- A task that names a new requirement for an existing feature now adds it to the feature file's
+  "Requirements served" section. A file without that section is left alone, with a message.
+- The Python idioms say how to limit numbers from outside, and how `Decimal` fails on very large
+  values, `NaN` and infinity.
+- `security-review` check 4 also covers an existing entry point that starts to serve a new kind of
+  record, and `api-design` says to choose the permission from the loaded record and to test each role
+  against each kind.
+- `make align` fails when a page in `docs/` names, as code, a file that no longer exists, such as
+  `adapters/memory.py`. Task and decision records are left out, and `<!-- path-ok: reason -->` allows
+  a line. Projects get it with `init-project UPDATE=1`.
+- `testing-strategy` says how to keep a suite fast and run test files side by side safely, and the
+  Python idioms give the pytest commands.
+- The installer no longer copies the `suggestions/` folder of maintainer notes.
 
 ## [0.6.0] - 2026-12-07
 

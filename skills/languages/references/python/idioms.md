@@ -16,6 +16,20 @@ typing unless you add it. These practices keep the strengths and cover the costs
 - Do not use mutable default arguments. Use `None` and create inside, or
   `field(default_factory=...)`.
 
+## Numbers from outside
+
+- Limit every number a user or file supplies: a lower and an upper limit, with the
+  upper one inside what the database column holds. "Greater than zero" is not enough.
+- Check `Decimal.is_finite()` before comparing: ordering `Decimal("NaN")` raises
+  `InvalidOperation`. So does `quantize` on infinity or on a result longer than the
+  context precision (28 digits by default), such as `1e30` to two places. Uncaught,
+  that is a server error instead of a message to the user.
+- Do this in one shared function that raises the domain's own error, and test it with
+  `NaN`, `Infinity`, `1e30`, zero and each limit.
+- Build a `Decimal` from text, not from a float, and pass `rounding=` whenever you round
+  money. The default is half to even (0.125 becomes 0.12); use the mode the business or
+  tax rule names, often `ROUND_HALF_UP`.
+
 ## Errors
 
 - Catch specific exceptions. Never a bare `except:`; a broad `except Exception`
@@ -86,6 +100,10 @@ typing unless you add it. These practices keep the strengths and cover the costs
 - Property tests (Hypothesis) for parsers, calculations and round trips. See
   `testing-strategy`.
 - Async tests use the project's async plugin; do not sleep, wait on events.
+- Slow suite: `pytest --durations=10` first, then `pytest-xdist` with
+  `pytest -n auto --dist loadfile`, which keeps each file on one worker. Session fixtures
+  run once per worker, so name a shared database after `PYTEST_XDIST_WORKER`. See
+  `testing-strategy`, "Keep the suite fast".
 
 ## Security
 

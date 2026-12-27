@@ -4,9 +4,9 @@
 tasks: ## List tasks by status with start and completion times (UTC)
 	@python3 scripts/tasks.py list --times
 
-task-new: ## New task: make task-new FEATURE=<slug> TITLE="..." REQ=REQ-001
-	@test -n "$(FEATURE)" -a -n "$(TITLE)" || { echo 'usage: make task-new FEATURE=<slug> TITLE="..." [REQ=REQ-001]'; exit 1; }
-	@python3 scripts/tasks.py new "$(FEATURE)" "$(TITLE)" $(if $(REQ),--req $(REQ),)
+task-new: ## New task: make task-new FEATURE=<slug> TITLE="..." REQ="REQ-001 REQ-002"
+	@test -n "$(FEATURE)" -a -n "$(TITLE)" || { echo 'usage: make task-new FEATURE=<slug> TITLE="..." [REQ="REQ-001 REQ-002"]'; exit 1; }
+	@python3 scripts/tasks.py new "$(FEATURE)" "$(TITLE)" $(foreach req,$(REQ),--req "$(req)")
 
 task-move: ## Move a task: make task-move TASK=<id> STATUS=<status> [REASON="..."]
 	@test -n "$(TASK)" -a -n "$(STATUS)" || { echo 'usage: make task-move TASK=<id> STATUS=<backlog|in-progress|completed|rejected> [REASON="..."]'; exit 1; }

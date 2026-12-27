@@ -23,7 +23,8 @@ never propose a task the person already rejected.
 1. One task per slice. Split a slice that needs more than about four hundred
    changed lines of production code, or that delivers more than one behaviour
    at one boundary. Merge slices too small to review alone.
-2. Create each task with `make task-new FEATURE=<slug> TITLE="..." REQ=REQ-NNN`.
+2. Create each task with `make task-new FEATURE=<slug> TITLE="..." REQ="REQ-NNN REQ-NNN"`,
+   naming every requirement the task serves.
    Never create or move task files by hand.
 3. In each task body record: the behaviour delivered, the requirement example
    IDs, the contract, files or areas it may touch, what is out of scope,

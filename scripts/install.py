@@ -44,6 +44,7 @@ CLAUDE_MARKETPLACE = "developer-plugin"          # same name as .claude-plugin/m
 LEGACY_CLAUDE_MARKETPLACE = "developer-plugin-local"  # earlier Claude installs
 MARKER = ".installed-by-developer-plugin"
 COPY_IGNORE = shutil.ignore_patterns(".git", "build", ".DS_Store", "__pycache__", ".pytest_cache")
+NOT_SHIPPED = ("suggestions",)  # top-level folders of maintainer notes, no use to an installed plugin
 
 
 def claude_copy() -> Path:
@@ -104,7 +105,15 @@ def safe_members(tar: tarfile.TarFile) -> list[tarfile.TarInfo]:
 
 
 def fill(stage: Path, ref: str | None) -> None:
-    """Fill an empty folder with the plugin: the working tree, or a committed ref.
+    """Fill an empty folder with what an install ships, from the working tree or a committed ref."""
+    copy_source(stage=stage, ref=ref)
+    for name in NOT_SHIPPED:
+        if (stage / name).is_dir():
+            shutil.rmtree(stage / name)
+
+
+def copy_source(stage: Path, ref: str | None) -> None:
+    """Copy the whole plugin source into an empty folder: the working tree, or a committed ref.
 
     A working-tree copy takes only the files git tracks or would not ignore, and
     never a symlink, so untracked secrets and outside files are not copied.

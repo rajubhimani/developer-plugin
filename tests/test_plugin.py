@@ -1663,6 +1663,43 @@ class RequirementAlignmentTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("broken link", result.stderr)
 
+    def check_docs_naming(self, line: str, page: str = "INDEX.md") -> subprocess.CompletedProcess:
+        """Check a project whose docs page holds this line; it has src/app/main.py and ignores *.log."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.build(root, requirements="- REQ-001: users can log in\n",
+                       test="# REQ-001\ndef test_login():\n    pass\n", docs={"INDEX.md": "# Index\n"})
+            (root / "src" / "app").mkdir(parents=True)
+            (root / "src" / "app" / "main.py").write_text("", encoding="utf-8")
+            (root / "src" / "app" / "sample.log").write_text("", encoding="utf-8")
+            (root / ".gitignore").write_text(".env\n*.log\nsrc/app/local.py\n", encoding="utf-8")
+            (root / "docs" / page).parent.mkdir(parents=True, exist_ok=True)
+            (root / "docs" / page).write_text(f"# Page\n\n{line}\n", encoding="utf-8")
+            return self.check(root)
+
+    def test_docs_naming_a_removed_file_fail(self) -> None:
+        for name in ("app/memory.py", "src/app/memory.py"):
+            with self.subTest(name=name):
+                result = self.check_docs_naming(f"Tests use `{name}`.")
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
+
+    def test_docs_may_name_real_example_ignored_and_past_files(self) -> None:
+        cases = {
+            "full path": ("`src/app/main.py`", "INDEX.md"),
+            "end of a path": ("`app/main.py`", "INDEX.md"),
+            "example in a folder that does not exist": ("`orders/api.py`", "INDEX.md"),
+            "not a file type of this project": ("`app/x.y`", "INDEX.md"),
+            "ignored by git": ("`src/app/local.py`", "INDEX.md"),
+            "marked line": ("`app/new.py` <!-- path-ok: you create this file -->", "INDEX.md"),
+            "decision record": ("`app/memory.py`", "decisions/0001-storage.md"),
+            "finished task": ("`app/memory.py`", "tasks/completed/a-01.md"),
+        }
+        for label, (line, page) in cases.items():
+            with self.subTest(label):
+                result = self.check_docs_naming(line, page=page)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_init_project_copies_requirements_template(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             run([sys.executable, str(SCRIPTS / "init_project.py"), tmp, "python"])
@@ -1705,6 +1742,64 @@ class GitSetupTests(unittest.TestCase):
                 empty = [p.relative_to(root).as_posix() for p in root.rglob("*")
                          if p.is_dir() and ".git" not in p.parts and not any(p.iterdir())]
                 self.assertEqual(empty, [], "git does not keep empty folders")
+
+
+class TaskRequirementTests(unittest.TestCase):
+    """A task may serve several requirements, and its feature file lists all of them."""
+
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.feature = self.root / "docs" / "features" / "buying.md"
+
+    def new(self, *reqs: str) -> None:
+        flags = [part for req in reqs for part in ("--req", req)]
+        result = run([sys.executable, str(SCRIPTS / "tasks.py"), "--root", str(self.root),
+                      "new", "buying", "Order goods", *flags])
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def write_feature(self, text: str) -> None:
+        self.feature.parent.mkdir(parents=True)
+        self.feature.write_text(text, encoding="utf-8")
+
+    def test_make_task_new_passes_every_requirement(self) -> None:
+        if shutil.which("make") is None:
+            self.skipTest("make not installed")
+        shutil.copy2(ROOT / "templates" / "makefiles" / "tasks.mk", self.root / "Makefile")
+        (self.root / "scripts").mkdir()
+        shutil.copy2(SCRIPTS / "tasks.py", self.root / "scripts" / "tasks.py")
+        for reqs in ("REQ-031 REQ-032", "REQ-031", ""):
+            with self.subTest(reqs=reqs):
+                result = run(["make", "task-new", "FEATURE=buying", "TITLE=Order goods", f"REQ={reqs}"],
+                             cwd=self.root)
+                self.assertEqual(result.returncode, 0, result.stderr)
+        tasks = sorted((self.root / "docs" / "tasks" / "backlog").glob("*.md"))
+        listed = [frontmatter(path)["requirements"] for path in tasks]
+        self.assertEqual(listed, ["REQ-031, REQ-032", "REQ-031", ""])
+
+    def test_a_later_requirement_is_added_to_the_feature_file(self) -> None:
+        self.write_feature("# buying\n\n## Requirements served\n\n- REQ-031: orders\n\n"
+                           "## Acceptance\n\n- REQ-032 is described here.\n")
+        self.new("REQ-031", "REQ-032", "REQ-032")
+        self.assertEqual(self.feature.read_text(encoding="utf-8"),
+                         "# buying\n\n## Requirements served\n\n- REQ-031: orders\n- REQ-032\n\n"
+                         "## Acceptance\n\n- REQ-032 is described here.\n")
+
+    def test_a_requirement_is_added_to_an_empty_last_section(self) -> None:
+        self.write_feature("# buying\n\n## Requirements served\n")
+        self.new("REQ-031")
+        self.assertEqual(self.feature.read_text(encoding="utf-8"),
+                         "# buying\n\n## Requirements served\n\n- REQ-031\n")
+
+    def test_a_feature_file_is_untouched_when_nothing_is_missing_or_it_has_no_section(self) -> None:
+        for text in ("# buying\n\n## Requirements served\n\n- REQ-031\n\n\n## Notes\n", "# buying\n\nOwn layout.\n"):
+            with self.subTest(text=text):
+                self.feature.unlink(missing_ok=True)
+                self.feature.parent.mkdir(parents=True, exist_ok=True)
+                self.feature.write_text(text, encoding="utf-8")
+                self.new("REQ-031")
+                self.assertEqual(self.feature.read_text(encoding="utf-8"), text)
 
 
 class StandingDecisionTests(unittest.TestCase):
@@ -2062,6 +2157,19 @@ class InstallManifestTests(unittest.TestCase):
             self.installer.fill(stage=Path(tmp), ref=None)
             self.assertFalse(any(p.is_symlink() for p in Path(tmp).rglob("*")))
             self.assertFalse((Path(tmp) / ".env").exists())
+
+    def test_suggestions_are_not_shipped(self) -> None:
+        def source_with_notes(stage: Path, ref: str | None) -> None:
+            for name in ("suggestions/note.md", "docs/suggestions/page.md", "plugin.json"):
+                (stage / name).parent.mkdir(parents=True, exist_ok=True)
+                (stage / name).write_text("{}", encoding="utf-8")
+
+        for ref in (None, "HEAD"):
+            with self.subTest(ref=ref), tempfile.TemporaryDirectory() as tmp:
+                with mock.patch.object(self.installer, "copy_source", source_with_notes):
+                    self.installer.fill(stage=Path(tmp), ref=ref)
+                self.assertEqual(sorted(self.installer.hash_tree(Path(tmp))),
+                                 ["docs/suggestions/page.md", "plugin.json"])
 
     def test_a_folder_the_installer_did_not_make_is_not_replaced(self) -> None:
         self.dest.mkdir()

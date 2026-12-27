@@ -13,6 +13,7 @@ Every feature follows the same path, so anyone can see where it stands.
    requirement, add one line with the next free ID (REQ-NNN). Never reuse an ID.
 2. **Feature.** `make task-new FEATURE=<slug> TITLE="..." REQ=REQ-NNN` creates the
    feature file on first use. A new feature must name the requirement it serves.
+   For several, use `REQ="REQ-NNN REQ-NNN"`.
 3. **Tasks.** Break the feature into small tasks. Each new task starts in backlog.
    Check the standing decisions (see the `standing-decisions` skill) before you
    propose a task that may already have been rejected.

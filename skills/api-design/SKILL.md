@@ -38,9 +38,12 @@ change it without breaking them. Write the contract first (see `repo-api-and-ui`
    `resilience`).
 7. **Concurrency control:** use an entity tag with a conditional update to stop
    lost updates.
-8. **Validate every input at the edge** with an allow-list, size limits and types.
+8. **Validate every input at the edge** with an allow-list, types, and limits on size
+   and number range.
    Authenticate and authorize on every request, at the object level too, not just
-   the route (see `security-review`).
+   the route (see `security-review`). When one route serves several kinds of record,
+   choose the permission from the record it loaded, and refuse a kind that has no rule.
+   Test each role against each kind, allowed and refused.
 9. **Rate limit and say so** with a retry hint in the response.
 10. **Consistent shapes:** same names, same date format (UTC, ISO form), money as
     an integer minor unit plus currency, ids as opaque strings.

@@ -53,6 +53,20 @@ instead.
   an internal detail, or has never caught anything.
 - Fix a flaky test or remove it. Never rerun until green.
 
+## Keep the suite fast
+
+- Measure first: list the slowest tests and fix waits and repeated set-up before adding
+  workers.
+- Then run test files side by side. Know what your runner does by default: some already do
+  (Go packages, Cargo threads, Vitest files), others need a flag or plugin (pytest, CTest,
+  Gradle). Check its current docs.
+- Tests that run together share nothing: each worker or test gets its own database or
+  schema, port, temporary folder and environment. A test that passes alone and fails in
+  parallel has found shared state; isolate it, do not retry it.
+- Limit the workers to what the machine and the database can serve. Keep the parallel run
+  only if it is faster and gives the same results as the serial one, with the same number
+  of tests.
+
 ## Check that a test can fail
 
 - Delete or invert one guarded clause in a copy outside the working tree and
