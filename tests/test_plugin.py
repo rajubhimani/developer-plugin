@@ -316,6 +316,37 @@ class EnvCheckTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("ok", result.stdout)
 
+    def test_a_refused_setting_does_not_print_secrets(self) -> None:
+        """The start-up error goes to the log, so it may name a field but never show a value."""
+        try:
+            import pydantic_settings  # noqa: F401
+        except ImportError:
+            self.skipTest("pydantic-settings is not installed here")
+        code = (
+            "import os, sys, tempfile\n"
+            "sys.path.insert(0, sys.argv[1])\n"
+            "import settings as s\n"
+            "from pydantic import Field, SecretStr\n"
+            "os.chdir(tempfile.mkdtemp())\n"
+            "def refused(kind):\n"
+            "    try:\n        kind()\n"
+            "    except ValueError as e:\n        return str(e)\n"
+            "    raise SystemExit('the settings must be refused')\n"
+            "os.environ['APP_API_KEY'] = 'hush-1'\n"
+            "text = refused(s.Settings)\n"
+            "assert 'database_url' in text, 'the error must name the field'\n"
+            "assert 'hush-1' not in text, 'a missing field printed another secret'\n"
+            "os.environ['APP_DATABASE_URL'] = 'hush-2'\n"
+            "for base in (s.Settings, s.MigrationSettings):\n"
+            "    class Strict(base):\n"
+            "        database_url: SecretStr = Field(min_length=32)\n"
+            "    assert 'hush-2' not in refused(Strict), base.__name__ + ' printed a refused secret'\n"
+            "print('ok')\n"
+        )
+        result = run([sys.executable, "-c", code, str(ROOT / "skills" / "languages" / "references" / "python")])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("ok", result.stdout)
+
 
 def all_kinds() -> list[tuple[str, str]]:
     """Every (language, kind) pair that has a kind.json."""

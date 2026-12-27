@@ -23,6 +23,9 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 - `testing-strategy` says how to keep a suite fast and run test files side by side safely, and the
   Python idioms give the pytest commands.
 - The installer no longer copies the `suggestions/` folder of maintainer notes.
+- The Python `settings.py` template no longer prints setting values, which may be passwords, when
+  start-up validation fails. Projects already set up: add `hide_input_in_errors=True` to each
+  `model_config`. `secrets-and-config` explains why.
 
 ## [0.6.0] - 2026-12-07
 
