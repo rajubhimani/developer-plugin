@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """Check that this project follows the developer plugin's guidelines and stays aligned
 with its requirements and docs.
 
@@ -192,6 +195,10 @@ class TestsExistTests(unittest.TestCase):
 
 REQ_LINE = re.compile(r"(?m)^- (REQ-\d+):")
 REQ_REF = re.compile(r"\bREQ-\d+\b")
+# A file path written as code, with at least one folder: `adapters/memory.py`.
+DOC_PATH = re.compile(r"`((?:[\w.-]+/)+[\w.-]+)`")
+PATH_OK = "path-ok:"  # on a line that names a missing file on purpose, followed by the reason
+HISTORY_FOLDERS = {"tasks", "decisions"}  # under docs/: records of the past, which may name removed files
 DOC_LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)\s]*)?\)")
 TEST_PATTERNS = ["tests/**/*", "test/**/*", "**/*_test.go", "**/test_*.py", "**/*.test.*",
                  "**/*.spec.*", "**/*_test.cpp", "**/*_test.c", "src/test/**/*.java"]
@@ -214,6 +221,21 @@ def test_files() -> list[Path]:
     return sorted(found)
 
 
+def project_files() -> list[str] | None:
+    """Return the files on disk that git tracks or would not ignore, or None outside git."""
+    if not (ROOT / ".git").exists():
+        return None
+    out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                         cwd=ROOT, capture_output=True, text=True, check=False).stdout
+    return [name for name in out.split("\0") if name and (ROOT / name).exists()]
+
+
+def git_ignores(name: str) -> bool:
+    """Say whether git ignores this path, such as a local settings file or build output."""
+    return subprocess.run(["git", "check-ignore", "-q", "--", name], cwd=ROOT,
+                          capture_output=True, check=False).returncode == 0
+
+
 class RequirementTests(unittest.TestCase):
     """Requirements, tests and docs stay aligned with each other."""
 
@@ -226,7 +248,7 @@ class RequirementTests(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)), "requirement IDs must be unique")
 
     def test_every_requirement_has_a_test(self) -> None:
-        covered = set()
+        covered: set[str] = set()
         for path in test_files():
             covered |= set(REQ_REF.findall(text(path)))
         for req in requirement_ids():
@@ -254,6 +276,33 @@ class DocsLinkTests(unittest.TestCase):
                     continue
                 with self.subTest(file=str(path.relative_to(ROOT)), link=link):
                     self.assertTrue((path.parent / link).exists(), "broken link")
+
+    def test_file_paths_written_as_code_exist(self) -> None:
+        """`adapters/memory.py` in a doc must be a file, given in full or by the end of its path.
+
+        Only a path that starts with a folder of this project and has a file type it uses is
+        checked, so examples, branch names and web routes pass.
+        """
+        docs = ROOT / "docs"
+        files = project_files()
+        if files is None or not docs.is_dir():
+            self.skipTest("needs a git repository with a docs folder")
+        known = {"/".join(parts[start:]) for parts in (name.split("/") for name in files)
+                 for start in range(len(parts))}
+        folders = {folder for name in files for folder in name.split("/")[:-1]}
+        types = {Path(name).suffix for name in files} - {""}
+        for page in sorted(docs.rglob("*.md")):
+            if page.relative_to(docs).parts[0] in HISTORY_FOLDERS:
+                continue
+            for number, line in enumerate(text(page).splitlines(), start=1):
+                if PATH_OK in line:
+                    continue
+                for name in DOC_PATH.findall(line):
+                    if name in known or name.split("/")[0] not in folders or Path(name).suffix not in types:
+                        continue
+                    with self.subTest(file=f"{page.relative_to(ROOT)}:{number}", path=name):
+                        self.assertTrue(git_ignores(name), "the doc names a file that does not exist; fix the "
+                                        f"doc, or add <!-- {PATH_OK} reason --> to the line")
 
 
 if __name__ == "__main__":

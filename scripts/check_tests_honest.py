@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """Fail when a branch made its tests easier to pass instead of making the code pass them.
 
     python3 scripts/check_tests_honest.py [--base REF]

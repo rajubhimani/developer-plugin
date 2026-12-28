@@ -41,6 +41,8 @@ class Settings(BaseSettings):
         secrets_dir=os.environ.get("APP_SECRETS_DIR"),
         # .env also holds values only Compose reads (image tags, DB_PASSWORD).
         extra="ignore",
+        # A refused value may be a password, and this error goes to the log.
+        hide_input_in_errors=True,
         frozen=True,
     )
 
@@ -68,6 +70,8 @@ class MigrationSettings(BaseSettings):
         env_file_encoding="utf-8",
         secrets_dir=os.environ.get("APP_SECRETS_DIR"),
         extra="ignore",
+        # A refused value may be a password, and this error goes to the log.
+        hide_input_in_errors=True,
         frozen=True,
     )
 

@@ -17,7 +17,7 @@ project does not use is not applicable, which is different from a pass.
 | 1 | No secret is hard-coded, including in tests and fixtures | Scan, then read each hit |
 | 2 | No value is concatenated into a query, shell call or template; identifiers taken from input are checked against an allow-list | Read |
 | 3 | Untrusted text is escaped before it reaches HTML, a template or a command | Read |
-| 4 | Every new entry point states its authorization (or is explicitly public), checks the right user or role, and fails closed | Read |
+| 4 | Every new entry point, and every existing one that can now return or change a new kind of record, states its authorization (or is explicitly public), checks the right user or role, and fails closed | Read |
 | 5 | Data isolation between users or tenants holds at the layer this system uses | Read |
 | 6 | Each new dependency was scanned or looked up by name and version; no advisory is invented | Run the scanner |
 | 7 | Logs hold no password, token, full personal data or payment data | Read |

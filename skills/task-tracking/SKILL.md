@@ -15,7 +15,8 @@ every change is logged.
 
 - `make tasks`: list each status with its tasks, and the start and completion
   times. Use this to answer "what is in progress?" instead of opening files.
-- `make task-new FEATURE=<slug> TITLE="..." [REQ=REQ-NNN]`: create a task in backlog.
+- `make task-new FEATURE=<slug> TITLE="..." [REQ="REQ-NNN REQ-NNN"]`: create a task in
+  backlog. Name every requirement it serves; new ones are added to the feature file.
 - `make task-move TASK=<id> STATUS=<status> [REASON="..."]`: change status.
   Statuses: `backlog`, `in-progress`, `completed`, `rejected`. Rejected needs a reason.
 

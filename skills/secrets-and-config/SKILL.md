@@ -19,7 +19,9 @@ causes harm if it leaks. Treat the two differently.
    the config changes (see `ci-cd`).
 3. **Validate at start-up.** Parse every setting into a typed value, apply
    defaults in one place, and fail fast with a clear message when a required one
-   is missing.
+   is missing. The message names the setting, never its value: a secret type hides
+   only accepted values, so turn off input values in the validator's errors
+   (pydantic: `hide_input_in_errors=True`).
 4. **Document each setting:** name, meaning, type, default, and whether it is a
    secret. Ship an example file with fake values.
 5. **Feature flags are config too:** give each an owner and a removal date.

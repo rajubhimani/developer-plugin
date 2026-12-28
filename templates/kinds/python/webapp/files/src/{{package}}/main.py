@@ -12,6 +12,7 @@ from fastapi import FastAPI
 
 from {{package}}.adapters.sql import SqlItemRepository, make_engine
 from {{package}}.api import errors, health, items
+from {{package}}.logs import configure_logging
 from {{package}}.services.items import ItemRepository, ItemService
 from {{package}}.settings import Settings, get_settings
 
@@ -25,7 +26,9 @@ def create_app(
     environment and stores items in the database. Swap the adapter here without touching
     services or domain.
     """
-    settings = settings or get_settings()
+    if settings is None:  # the real process; a test keeps its own logging
+        settings = get_settings()
+        configure_logging(settings)
     app = FastAPI(title="{{title}}")
     app.state.settings = settings
     checks: list[Callable[[], None]] = []

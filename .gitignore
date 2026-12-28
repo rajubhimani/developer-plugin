@@ -29,3 +29,6 @@ __pycache__/
 # Eval run output
 evals/results/
 quality/results/
+
+# Maintainer notes on this plugin, kept on this computer only
+/suggestions/

@@ -1,3 +1,6 @@
+# Managed by developer-plugin; `init-project UPDATE=1` refreshes it, so the project's linter skips it.
+# ruff: noqa
+# fmt: off
 """A Claude Code PreToolUse hook that blocks git commands which destroy work or history.
 
 Claude Code runs it before every Bash command and passes the call as JSON on standard input.
