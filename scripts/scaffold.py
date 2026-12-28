@@ -4,7 +4,8 @@
 `init_project.py --update` then compares each file the plugin would write today with the file on
 disk and with that record:
 
-    missing                        created
+    missing, never recorded        new in the plugin, so it is created
+    missing, but recorded          deleted by you: not created again (remove its record to get it back)
     on disk equals today's text    unchanged (and adopted into the record)
     on disk equals the record      untouched since we wrote it, so it is refreshed
     on disk differs from record    edited by you: kept, and a diff is shown
@@ -52,15 +53,15 @@ def write(repo: Path, version: str, files: dict[str, str]) -> None:
 
 
 def classify(repo: Path, planned: dict[str, str], known: dict[str, str], skip: set[str]) -> dict[str, list[str]]:
-    """Sort every planned file into created, updated, unchanged, edited or foreign; list orphans."""
-    out: dict[str, list[str]] = {"created": [], "updated": [], "unchanged": [], "edited": [], "foreign": [],
-                                 "orphans": []}
+    """Sort every planned file into created, removed, updated, unchanged, edited or foreign; list orphans."""
+    out: dict[str, list[str]] = {"created": [], "removed": [], "updated": [], "unchanged": [], "edited": [],
+                                 "foreign": [], "orphans": []}
     for relative, text in planned.items():
         if relative in skip:
             continue
         target = repo / relative
         if not target.is_file():
-            out["created"].append(relative)
+            out["removed" if relative in known else "created"].append(relative)
             continue
         disk, wanted = file_hash(target), text_hash(text)
         if disk == wanted:

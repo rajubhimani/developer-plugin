@@ -22,8 +22,8 @@ terminal asks once; without one an existing project keeps its own structure.
 
 The files the plugin writes are recorded with a hash in .developer-plugin/scaffold.json. Later,
 `--update` brings the project to this plugin version without touching your work: files you have
-not edited are refreshed, edited ones are kept and shown as a diff, new ones are created, and
-nothing is deleted. `--dry-run` shows the plan. Standard library only.
+not edited are refreshed, edited ones are kept and shown as a diff, new ones are created, ones
+you deleted stay deleted, and nothing is deleted. `--dry-run` shows the plan. Standard library only.
 """
 
 from __future__ import annotations
@@ -264,10 +264,14 @@ def run_update(args: argparse.Namespace, repo: Path, planned: dict[str, str]) ->
         print(sc.diff((repo / relative).read_text(encoding="utf-8", errors="replace"), planned[relative], relative))
     for relative in result["foreign"]:
         print(f"kept    {relative} (not written by the plugin)")
+    for relative in result["removed"]:
+        print(f"removed {relative} (you deleted it, so it is not created; to get it back, delete its line in "
+              f"{sc.MANIFEST.as_posix()} and update again)")
     for relative in result["orphans"]:
         print(f"orphan  {relative} (the plugin no longer writes it; delete it if you do not need it)")
     print(f"{len(result['created'])} to create, {len(result['updated'])} to refresh, {len(result['unchanged'])} unchanged, "
-          f"{len(result['edited'])} edited by you, {len(result['foreign'])} not ours, {len(result['orphans'])} orphan(s)")
+          f"{len(result['edited'])} edited by you, {len(result['removed'])} deleted by you, "
+          f"{len(result['foreign'])} not ours, {len(result['orphans'])} orphan(s)")
     if args.dry_run:
         return 0
     for relative in [*result["created"], *result["updated"]]:

@@ -2346,13 +2346,14 @@ class ScaffoldUpdateTests(unittest.TestCase):
     def test_update_never_overwrites_an_edit_and_never_deletes(self) -> None:
         root = self.made("--kind", "library", "--name", "demo")
         (root / ".editorconfig").write_text((root / ".editorconfig").read_text() + "# mine\n", encoding="utf-8")
-        (root / "CHANGELOG.md").unlink()
+        (root / ".gitattributes").unlink()
         old = "an older plugin wrote this\n"
         (root / ".gitmessage").write_text(old, encoding="utf-8")
         import hashlib
         record = self.record(root)
         record["files"][".gitmessage"] = hashlib.sha256(old.encode()).hexdigest()
         record["files"]["scripts/retired.py"] = "x"
+        del record["files"][".gitattributes"]  # as when the plugin starts to ship a new file
         (root / "scripts" / "retired.py").write_text("retired\n", encoding="utf-8")
         (root / ".developer-plugin" / "scaffold.json").write_text(json.dumps(record), encoding="utf-8")
         self.commit(root)
@@ -2361,7 +2362,7 @@ class ScaffoldUpdateTests(unittest.TestCase):
         self.assertIn("# mine", (root / ".editorconfig").read_text(), "an edit is never overwritten")
         self.assertIn("kept    .editorconfig (you edited it", result.stdout)
         self.assertIn("-# mine", result.stdout, "the diff is shown")
-        self.assertTrue((root / "CHANGELOG.md").is_file(), "a missing file is created")
+        self.assertTrue((root / ".gitattributes").is_file(), "a file new to the plugin is created")
         self.assertNotEqual((root / ".gitmessage").read_text(), old, "an untouched older file is refreshed")
         self.assertTrue((root / "scripts" / "retired.py").is_file(), "nothing is deleted")
         self.assertIn("orphan  scripts/retired.py", result.stdout)
@@ -2369,9 +2370,31 @@ class ScaffoldUpdateTests(unittest.TestCase):
         again = self.update(root)
         self.assertIn("0 to create, 0 to refresh", again.stdout, "a second update has nothing left to do")
 
+    def test_a_file_the_owner_deleted_stays_deleted_until_its_record_goes(self) -> None:
+        root = self.made("--kind", "webapp", "--name", "demo")
+        sample = root / "src" / "demo" / "api" / "items.py"
+        sample.unlink()
+        self.commit(root)
+        for _ in range(2):  # the record is kept, so a later update remembers too
+            result = self.update(root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse(sample.exists())
+            self.assertIn("removed src/demo/api/items.py (you deleted it", result.stdout)
+            self.assertIn("0 to create", result.stdout)
+            self.assertIn("1 deleted by you", result.stdout)
+        record = self.record(root)
+        del record["files"]["src/demo/api/items.py"]
+        (root / ".developer-plugin" / "scaffold.json").write_text(json.dumps(record), encoding="utf-8")
+        self.commit(root)
+        self.assertEqual(self.update(root).returncode, 0)
+        self.assertTrue(sample.is_file(), "removing the record brings the file back")
+
     def test_a_dry_run_writes_nothing_and_a_dirty_tree_is_refused(self) -> None:
         root = self.made("--kind", "library", "--name", "demo")
         (root / "CHANGELOG.md").unlink()
+        record = self.record(root)
+        del record["files"]["CHANGELOG.md"]
+        (root / ".developer-plugin" / "scaffold.json").write_text(json.dumps(record), encoding="utf-8")
         refused = self.update(root)
         self.assertEqual(refused.returncode, 1)
         self.assertIn("uncommitted changes", refused.stderr)

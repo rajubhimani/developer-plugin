@@ -208,8 +208,9 @@ gets the recommended layout without the question.
 **Keeping a project current.** The files the plugin writes are recorded with a hash in
 `.developer-plugin/scaffold.json`. After the plugin is updated, run
 `make init-project REPO=<folder> LANG=<language> UPDATE=1` (add `DRY=1` to only look). Files you
-have not touched are refreshed, ones you edited are kept and shown as a diff, missing ones are
-created, and nothing is deleted (files the plugin no longer writes are listed as orphans). It
+have not touched are refreshed, ones you edited are kept and shown as a diff, ones new to the plugin
+are created, and nothing is deleted (files the plugin no longer writes are listed as orphans). A file
+you deleted stays deleted; to get it back, delete its line in `scaffold.json` and update again. It
 needs a clean git tree so the update is its own reviewable change, and it refuses to move a
 project to an older plugin version without `--confirm-update`.
 

@@ -38,6 +38,9 @@ All notable changes. Versions follow semantic versioning; see `scripts/release.p
 - `make check-env` warns when your local `.env` lacks a key that `.env.example` has, so a setting added
   later is noticed. It names keys only, never values, and does not fail. Projects already set up:
   `init-project UPDATE=1`.
+- `init-project UPDATE=1` no longer brings back files you deleted, such as the sample `/items` feature.
+  It lists them as "deleted by you" and creates only files that are new to the plugin. To get one
+  back, delete its line in `.developer-plugin/scaffold.json` and update again.
 
 ## [0.6.0] - 2026-12-07
 

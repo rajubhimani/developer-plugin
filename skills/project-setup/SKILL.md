@@ -48,8 +48,8 @@ refresh the index after repos change. The repos themselves are not changed.
 
 When the plugin has changed, run `make init-project REPO=<folder> LANG=<language> UPDATE=1`
 (`DRY=1` first to look). It refreshes only files nobody edited, keeps and diffs the ones the
-person edited, creates missing ones, and deletes nothing. It needs a clean git tree: commit or
-stash first, so the update is its own change.
+person edited, creates ones new to the plugin, leaves out ones the person deleted, and deletes
+nothing. It needs a clean git tree: commit or stash first, so the update is its own change.
 
 ## Permissions
 
